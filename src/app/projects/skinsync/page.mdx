@@ -1,0 +1,366 @@
+{/* CSE 440 Project Post Template
+  *
+  * This template aims to guide you in how to use the supported syntax.
+  *
+  * Refer to the assignment description for details on what content is expected.
+  *
+  * If you delete or modify template content that you later find you need,
+  * the original template can also be found in `/src/app/projects/template/page.mdx`.
+  *
+  * Note this template's use of comment syntax.
+  * Curly brackets delineate a code block, within which you can then initiate a comment.
+  * The column of `*` characters has no effect and is included only for readability.
+  */}
+
+{/* Tool Documentation
+  *
+  * This post is primarily formatted in Markdown.
+  * For one example of how to use Markdown, see <https://www.markdownguide.org/>.
+  *
+  * The post then uses [MDX](https://mdxjs.com/) to embedded JSX components.
+  * You are not expected to fully understand these components,
+  * but can just embed them in your Markdown like you would any HTML tag.
+  */}
+
+{/* Project Imports
+  *
+  * These import components you can then use in your post.
+  * You could inspect those components, but this template is intended to be sufficient.
+  *
+  * The full [MUI](https://mui.com/material-ui/getting-started/overview/) component library is also available,
+  * but we do not expect or recommend you will need or want additional components.
+  * If you find the provided components insufficient, we encourage you to check in with the course staff.
+  */}
+
+import { ProjectImageBlock } from "@/components/project/ProjectImageBlock";
+import { ProjectImagesBlock } from "@/components/project/ProjectImagesBlock";
+import { ProjectSubtitle } from "@/components/project/ProjectSubtitle";
+import { ProjectTeamGallery } from "@/components/project/ProjectTeamGallery";
+
+{/* Image Imports
+  *
+  * Every image should be imported via its path in your `images` directory.
+  * - That directory is within `public/images/projects`.
+  * - These imports all reference the `template` project, you will reference your own project directory.
+  * - Give your images meaningful names (e.g., "overview.png").
+  * - Only `.jpg` and `.png` file extensions are supported.
+  * - If an import is not working, double-check that you have the correct file extension.
+  */}
+
+import imageLogo from "public/images/projects/skinsync/project_thumb.png";
+
+import imageTeamPerson1 from "public/images/projects/skinsync/team/kris.jpeg";
+import imageTeamPerson2 from "public/images/projects/skinsync/team/kevin.png";
+import imageTeamPerson3 from "public/images/projects/skinsync/team/matt.JPG";
+import imageTeamPerson4 from "public/images/projects/skinsync/team/riya.jpeg";
+import imageTeamPerson5 from "public/images/projects/skinsync/team/laura.jpeg";
+
+import imageTikTokAdd from "public/images/projects/skinsync/post/tiktokProductAdd.jpeg";
+import imageStartScreen from "public/images/projects/skinsync/post/Start.png";
+import imageLogin from "public/images/projects/skinsync/post/Login.png";
+import imageSurvey from "public/images/projects/skinsync/post/survey.png";
+import imageSurveyComplete from "public/images/projects/skinsync/post/Survey complete.png";
+import imageProfile from "public/images/projects/skinsync/post/profile.png";
+import imageSkinTypeInfo from "public/images/projects/skinsync/post/Skin Type Info.png";
+import imageConditionInfo from "public/images/projects/skinsync/post/condition info.png";
+
+import imageProductBrowse from "public/images/projects/skinsync/post/Product browse.png";
+import imageProductInfo from "public/images/projects/skinsync/post/Product info.png";
+import imageAddProduct from "public/images/projects/skinsync/post/Adding product to routine.png";
+import imageRoutineTimelines from "public/images/projects/skinsync/post/Routine timelines.png";
+import imageRoutineTimeline from "public/images/projects/skinsync/post/Routline timeline.png";
+
+import imagePaperProductBefore from "public/images/projects/skinsync/post/PaperProductBefore.png";
+import imagePaperProductAfter from "public/images/projects/skinsync/post/PaperProductAfter.png";
+
+import imagePaperRoutineBefore from "public/images/projects/skinsync/post/PaperRoutineBefore.png";
+import imagePaperRoutineAfter1 from "public/images/projects/skinsync/post/PaperRoutineAfter1.png";
+import imagePaperRoutineAfter2 from "public/images/projects/skinsync/post/PaperRoutineAfter2.png";
+import imagePaperRoutineAfter3 from "public/images/projects/skinsync/post/PaperRoutineAfter3.png";
+import imagePaperRoutineAfter4 from "public/images/projects/skinsync/post/PaperRoutineAfter4.png";
+
+import imagePaperSkinInfoBefore from "public/images/projects/skinsync/post/PaperSkinInfoBefore.png";
+import imagePaperSkinInfoAfter1 from "public/images/projects/skinsync/post/PaperSkinInfoAfter1.png";
+import imagePaperSkinInfoAfter2 from "public/images/projects/skinsync/post/PaperSkinInfoAfter2.png";
+
+# SkinSync
+
+<ProjectSubtitle>Track. Learn. Glow.</ProjectSubtitle>
+
+## Team
+
+{/* The ProjectTeamGallery displays names and images of your project team.
+  * - Split each name across two lines to ensure consistent rendering.
+  * - Consider including pronouns as another line.
+  * - Crop and scale images to be the size of the placeholder (125px x 150px).
+  *   This consistent image size provides a cleaner gallery.
+  */}
+
+<ProjectTeamGallery members={[
+    {
+        name: ["Kris Tong", "He/Him"],
+        photo: imageTeamPerson1,
+    },
+    {
+        name: ["Kevin Duong", "He/Him"],
+        photo: imageTeamPerson2,
+    },
+    {
+        name: ["Matthew Pham", "He/Him"],
+        photo: imageTeamPerson3,
+    },
+    {
+        name: ["Riya Affrin", "She/Her"],
+        photo: imageTeamPerson4,
+    },
+    {
+        name: ["Laura Tran", "She/Her"],
+        photo: imageTeamPerson5,
+    },
+]} />
+
+## Problem and Design Overview
+
+People getting into skincare today are often overwhelmed by all the information and advertising when trying to figure out their skin type and skin concerns. There is not an easy way for them to self-diagnose their skin type or conditions without either seeing a dermatologist or testing countless products that often don't work, ultimately wasting time and money.
+
+SkinSync lets users monitor their skincare progress and discover products tailored to their skin needs or goals. Its social feature allows users to share and read product reviews from others, making it easier to choose what actually works and avoid wasting money.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageTikTokAdd,
+            alt: "TikTok Ad",
+            caption: "The Problem: Information overload and biased advertising make it hard to find products that work."
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+    
+## Design Walkthrough
+
+SkinSync supports two two core user experiences that help people feel more confident and consistent in their skincare journey. First, the app helps users understand their skin and establish a personalized foundation through a guided survey that identifies skin type, concerns, and goals. Using this information, SkinSync recommends products that align with the user’s needs and ingredient preferences, reducing the guesswork that often leads to wasted time and money. Second, SkinSync helps users build and maintain routines they can refine over time by organizing products into customizable routines and pairing them with progress tracking. As users log use and observe changes through the timeline, they can better evaluate what is working and make informed adjustments. Together, these two experiences allow SkinSync to support both beginners and more experienced users by combining personalized guidance with long-term routine and progress management.
+
+### Onboarding and Personalization
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageStartScreen,
+            alt: "Start screen of the SkinSync app.",
+            caption: "Start Screen"
+        },
+        {
+            src: imageLogin,
+            alt: "Login screen.",
+            caption: "Login"
+        },
+        {
+            src: imageSurvey,
+            alt: "Survey screen for skin conditions.",
+            caption: "Skin Survey"
+        },
+        {
+            src: imageSkinTypeInfo,
+            alt: "Information about skin types.",
+            caption: "Educational Info"
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"500px"}
+>
+    Users begin by creating an account and completing a comprehensive survey. SkinSync provides educational information during this process to help users accurately identify their skin type and concerns.
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageSurveyComplete,
+            alt: "Survey completion screen.",
+            caption: "Survey Complete"
+        },
+        {
+            src: imageProfile,
+            alt: "User profile showing skin stats.",
+            caption: "User Profile"
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"500px"}
+>
+    Once the survey is complete, a personalized profile is generated, highlighting the user's specific skin needs and goals.
+</ProjectImagesBlock>
+
+### Routine Management and Discovery
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageProductBrowse,
+            alt: "Browsing products.",
+            caption: "Browse Products"
+        },
+        {
+            src: imageProductInfo,
+            alt: "Detailed product information.",
+            caption: "Product Details"
+        },
+        {
+            src: imageAddProduct,
+            alt: "Adding a product to a routine.",
+            caption: "Add to Routine"
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"500px"}
+>
+    Users can browse products tailored to their profile, view detailed ingredient analyses, and easily add products to their daily routines.
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageRoutineTimelines,
+            alt: "Routine timeline view.",
+            caption: "Choosing a timeline"
+        },
+        {
+            src: imageRoutineTimeline,
+            alt: "Routine timeline view.",
+            caption: "Routine Timeline"
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"500px"}
+>
+    The timeline view helps users stay consistent with their morning and evening routines, allowing for easy tracking and adjustments.
+</ProjectImagesBlock>
+
+## Design Research and Key Insights
+
+We conducted early research to understand how people learn about skincare. To capture a range of perspectives, we recruited three participants with different levels of experience: one complete beginner, one highly engaged skincare user, and one professional (a Sephora employee). This mix gave us insight across multiple knowledge levels and helped us identify key points in flaws and opportunities to address in our design.
+
+### The Feedback Loop is Broken
+
+Users abandon skincare routines because they cannot objectively see progress day to day. Our beginner participants noted that skincare requires patience, but the lack of immediate visual results makes it hard to stay motivated. They often forgot which products they used when they had a "good skin day" or a breakout. This insight revealed the need for a visual timeline feature, allowing users to log photos and routine consistency so they can correlate product usage with actual skin changes over time.
+
+### Simplifying Choices
+
+Users are paralyzed by too many skincare options and often blindly follow trends. Our beginner participant described feeling lost in stores with thousands of products, often buying viral items that harmed their skin. This insight led us to design a system that only shows products matching the user's profile. By filtering out irrelevant items, we help users trust their decisions and avoid wasting money on products that won't work.
+
+### Understanding Skin Needs
+
+Users lack the vocabulary to correctly identify their own needs, leading to expensive trial and error. Our research showed that Dry or Oily are subjective terms that beginners often misinterpret. Participants described buying products for acne that exacerbated their dryness because they didn't understand the interaction. This insight focused our design on Education First Onboarding, where we don't just ask for a skin type, but guide the user to discover it through symptom-based questions.
+
+## Iterative Design
+
+We created our initial paper prototype from sketches, guided by our two focus tasks. Because this was our first complete version, it went through many revisions. We gathered feedback through a heuristic evaluation, which helped us identify issues in how SkinSync communicates with and guides the user. We also conducted usability testing with a participant interacting with the paper prototype in person. Observing the prototype in real time allowed us to spot breakdowns in the flow and uncover unclear interactions. We documented these issues and made immediate revisions to improve the experience.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imagePaperRoutineBefore,
+            alt: "Overview of the initial paper prototype.",
+            caption: "Early paper prototype sketches exploring the routine building flow."
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+### Explaining Why Products Fit
+
+Users are more likely to trust and adopt product recommendations when the why is explicitly communicated, rather than presented as a black box match. This insight emerged from our heuristic evaluation, which flagged a violation of Match Between System and the Real World; the initial prototype recommended products without explaining their relevance to the user's specific skin conditions. Participants in our usability study echoed this, expressing confusion about why a product was chosen. In response, we iterated the product detail screen to clearly highlight how each product addresses the user's identified goals (e.g., Good for: Dryness), and we carried this transparency into the final digital design by including detailed ingredient breakdowns.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imagePaperProductBefore,
+            alt: "Original paper prototype product screen.",
+            caption: "Before: The original product screen listed items without explaining their relevance to the user's profile."
+        },
+        {
+            src: imagePaperProductAfter,
+            alt: "Revised paper prototype product screen with explanations.",
+            caption: "After: We added clear indicators of why a product fits the user's needs, plus Pros/Cons for transparency."
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"500px"}
+>
+</ProjectImagesBlock>
+
+### Flexible Routine Building
+
+A rigid, linear routine builder fails to accommodate the diverse goals users have for their skin, such as targeting specific concerns versus general maintenance. During usability testing, we observed that participants felt restricted by our initial one size fits all routine flow. They wanted the freedom to build routines focused on specific outcomes, like treating acne or improving texture. We iterated the design to introduce a multi step preference flow, allowing users to select their primary focus early on. This change transformed the routine builder from a passive checklist into an active, personalized planning tool.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imagePaperRoutineBefore,
+            alt: "Original single step routine builder.",
+            caption: "Before: The initial routine builder was a single screen that lacked customization options."
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"500px"}
+>
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imagePaperRoutineAfter1,
+            alt: "Step 1 of the new multi step routine builder.",
+        },
+        {
+            src: imagePaperRoutineAfter2,
+            alt: "Step 2 identifying skin goals.",
+        },
+        {
+            src: imagePaperRoutineAfter3,
+            alt: "Step 3 selecting products.",
+        },
+        {
+            src: imagePaperRoutineAfter4,
+            alt: "Step 4 finalizing the routine.",
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"500px"}
+>
+    After: We implemented a multi step wizard that guides users to build a routine based on their specific skin goals.
+</ProjectImagesBlock>
+
+### Explaining Skin Terms
+
+Assuming prior knowledge of domain specific terms creates a significant barrier to entry for novice users. Our usability testing revealed that asking users to self identify their skin type or conditions without guidance led to hesitation and uncertainty. Participants struggled to distinguish between terms like combination vs. oily skin. To address this, we integrated educational tooltips and clear definitions directly into the survey flow. This iteration ensures that users of all knowledge levels can provide accurate data, leading to better personalization outcomes.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imagePaperSkinInfoBefore,
+            alt: "Original survey screen without definitions.",
+            caption: "Before: The survey asked for skin type input without providing definitions, confusing beginners."
+        },
+        {
+            src: imagePaperSkinInfoAfter1,
+            alt: "Revised screen with info icons.",
+            caption: "After: We added information icons that users can tap to learn more about each term."
+        },
+        {
+            src: imagePaperSkinInfoAfter2,
+            alt: "Pop up explanation of skin types.",
+            caption: "After: Tapping an icon reveals a clear definition, helping users self identify accurately."
+        }
+    ]}
+    direction={"row"}
+    maxHeight={"500px"}
+>
+</ProjectImagesBlock>

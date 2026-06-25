@@ -1,0 +1,442 @@
+{/* CSE 440 Project Post Template
+  *
+  * This template aims to guide you in how to use the supported syntax.
+  *
+  * Refer to the assignment description for details on what content is expected.
+  *
+  * If you delete or modify template content that you later find you need,
+  * the original template can also be found in `/src/app/projects/template/page.mdx`.
+  *
+  * Note this template's use of comment syntax.
+  * Curly brackets delineate a code block, within which you can then initiate a comment.
+  * The column of `*` characters has no effect and is included only for readability.
+  */}
+
+{/* Tool Documentation
+  *
+  * This post is primarily formatted in Markdown.
+  * For one example of how to use Markdown, see <https://www.markdownguide.org/>.
+  *
+  * The post then uses [MDX](https://mdxjs.com/) to embedded JSX components.
+  * You are not expected to fully understand these components,
+  * but can just embed them in your Markdown like you would any HTML tag.
+  */}
+
+{/* Project Imports
+  *
+  * These import components you can then use in your post.
+  * You could inspect those components, but this template is intended to be sufficient.
+  *
+  * The full [MUI](https://mui.com/material-ui/getting-started/overview/) component library is also available,
+  * but we do not expect or recommend you will need or want additional components.
+  * If you find the provided components insufficient, we encourage you to check in with the course staff.
+  */}
+
+import { ProjectImageBlock } from "@/components/project/ProjectImageBlock";
+import { ProjectImagesBlock } from "@/components/project/ProjectImagesBlock";
+import { ProjectSubtitle } from "@/components/project/ProjectSubtitle";
+import { ProjectTeamGallery } from "@/components/project/ProjectTeamGallery";
+
+{/* Image Imports
+  *
+  * Every image should be imported via its path in your `images` directory.
+  * - That directory is within `public/images/projects`.
+  * - These imports all reference the `template` project, you will reference your own project directory.
+  * - Give your images meaningful names (e.g., "overview.png").
+  * - Only `.jpg` and `.png` file extensions are supported.
+  * - If an import is not working, double-check that you have the correct file extension.
+  */}
+
+import imageTeamPerson1 from "public/images/projects/pomopet/team/sahej.png";
+import imageTeamPerson2 from "public/images/projects/pomopet/team/andy.png";
+import imageTeamPerson3 from "public/images/projects/pomopet/team/lisa.jpg";
+import imageTeamPerson4 from "public/images/projects/pomopet/team/hugh.png";
+import imageTeamPerson5 from "public/images/projects/pomopet/team/abel.png";
+
+import t1walkthrough1 from "public/images/projects/pomopet/post/t1walkthrough1.png";
+import t1walkthrough2 from "public/images/projects/pomopet/post/t1walkthrough2.png";
+import t2walkthrough1 from "public/images/projects/pomopet/post/t2walkthrough1.png";
+import t2walkthrough2 from "public/images/projects/pomopet/post/t2walkthrough2.png";
+import t2walkthrough3 from "public/images/projects/pomopet/post/t2walkthrough3.png";
+import t2walkthrough4 from "public/images/projects/pomopet/post/t2walkthrough4.png";
+import t2walkthrough5 from "public/images/projects/pomopet/post/t2walkthrough5.png";
+
+import insight1 from "public/images/projects/pomopet/post/insight1.png";
+import insight2 from "public/images/projects/pomopet/post/insight2.png";
+import insight3 from "public/images/projects/pomopet/post/insight3.png";
+
+import initPrototype from "public/images/projects/pomopet/post/initprototype.png";
+
+import bdf1 from "public/images/projects/pomopet/post/BDF 1.png";
+import bdf2 from "public/images/projects/pomopet/post/BDF2.png";
+
+import reflection1 from "public/images/projects/pomopet/post/r1.png";
+import reflection2 from "public/images/projects/pomopet/post/r2.png";
+
+import ioa1 from "public/images/projects/pomopet/post/IOA1.png";
+import ioa2 from "public/images/projects/pomopet/post/IOA2.png";
+
+import logo from "public/images/projects/pomopet/post/logo.png";
+
+# Pomopet
+
+{/*<ProjectSubtitle>Optional Subtitle</ProjectSubtitle>
+*/}
+
+## Team
+
+{/* The ProjectTeamGallery displays names and images of your project team.
+  * - Split each name across two lines to ensure consistent rendering.
+  * - Consider including pronouns as another line.
+  * - Crop and scale images to be the size of the placeholder (125px x 150px).
+  *   This consistent image size provides a cleaner gallery.
+  */}
+
+<ProjectTeamGallery members={[
+    {
+        name: ["Sahej", "Kochhar"],
+        photo: imageTeamPerson1,
+    },
+    {
+        name: ["Andy", "Zeng"],
+        photo: imageTeamPerson2,
+    },
+    {
+        name: ["Lisa", "Huey"],
+        photo: imageTeamPerson3,
+    },
+    {
+        name: ["Hugh", "Gramelspacher"],
+        photo: imageTeamPerson4,
+    },
+    {
+        name: ["Abel", "Mitiku"],
+        photo: imageTeamPerson5,
+    },
+]} />
+
+## Problem and Design Overview
+
+{/* A ProjectImageBlock displays text with an associated image.
+  * - The image is configured through properties on the opening `ProjectImageBlock` tag.
+  * - Text is placed within the opening and closing `ProjectImageBlock` tags.
+  * - In a small browser window, the image will be rendered below the text.
+  * - In a large browser window, the image will be rendered on the right.
+  *
+  * - The width property controls how much of the grid is assigned to the image column.
+  *   Values can be 4 (the smallest image), 6 (half the width of the page), or 8 (the largest image).
+  *
+  * - The maxHeight property controls the rendered height of an image.
+  *   Although the image here is 1200x800, maxHeight limits its rendered height to 400px.
+  *   If not specified, the default maxHeight is 400px.
+  *
+  * Later in the template you will also find examples of the plural `ProjectImagesBlock` tag.
+*/}
+
+<ProjectImageBlock
+    image={{
+        src: logo,
+        alt: "A yellow chick with the project name pomopet to its right"
+    }}
+    caption={
+        "Pomopet's mascot and your first productivity companion!"
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+
+Being able to manage your time, study, and get work done is something that every student needs to do to be successful, but this can be difficult for a multitude of reasons. From structuring their schedules to effectively completing assignments, to lack of motivation, or feelings of isolation from tackling everything alone, all of these factors eventually lead to burnout and poor productivity.
+
+Current platforms focus on only tracking individual productivity, but over-rely on self-accountability to consistently use the app and build and maintain long-term motivation, leading to an eventual return to poor productivity due to not feeling a need to get things done.
+
+Pomopet combines a physical light-up companion that pairs with a social platform to encourage and motivate users to improve productivity through gamification and social accountability. Allowing friends to form groups to work alongside each other toward goals, unlocking collaborative rewards, gamifying productivity, and holding each other accountable to achieve their productivity goals.
+
+</ProjectImageBlock>
+
+## Design Walkthrough
+
+While using Pomopet, users will need to know their priorities when it comes to their study sessions. What they want to focus on, how they want to complete it, and when they are most available, are all factors they need to take into consideration. Staying productive, whether by themselves or with other collaborators, is also something they need to be aware of, and know how it impacts their overall progress. That’s why our focus tasks revolve around helping users create a focused & informed plan to manage their goals, and collaborate with other users to stay productive.
+
+
+### Creating an Informed Plan to Manage Your Goals
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t1walkthrough1,
+            alt: "A user flow diagram consisting of five mobile interface screens illustrating the process of \"(1) Creating an informed plan to manage your goals.\" The flow begins on the Home screen, where the \"Start Working!\" button is circled. Arrows connect this to a Goals screen, highlighting the \"Add a goal\" and \"Continue\" buttons. The user then moves to a settings screen where \"Change Color\" is selected, leading to a customization screen to pick an \"Activity Color\" and \"Save\" the preferences. The final screen shows the active session timer counting down from 51:24.",
+        },
+    ]}
+    direction={"row"}
+    caption={
+        "When first creating a plan, the user navigates from the home page to begin creating the goals they want to fulfill during their study session. They can adjust things like how many goals they want to set, how long their study session will be for, and what colors their Pomopet will change to during the session and breaks. After setting their preferences, they can save them, and are placed into the session."
+    }
+    width={1200}
+    maxHeight={"800"}
+>
+
+
+
+</ProjectImagesBlock>
+
+<ProjectImageBlock
+    image={{
+        src: t1walkthrough2,
+        alt: "A user flow diagram showing two mobile screens connected by an arrow. 1. Reflection Screen: A form titled \"Reflection\" where the user checks off completed goals and answers three text prompts: \"What went well?\", \"What didn't go well?\", and \"What can I do better next time?\". The \"Reflection\" title and the green \"Claim Reward!\" button at the bottom are circled in red. 2. Session Complete Screen: An arrow points from the \"Claim Reward!\" button to this screen, which displays \"Session Complete!!\" and a coin icon with the number \"67\". A green \"Back to Home\" button at the bottom is highlighted with a red circle.",
+    }}
+    caption={
+        "After completing their session, the user completes a reflection activity to see what goals they achieved, and input any feedback they had from their session. After completing the reflection, they can claim their session reward, and move back to the home page."
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+
+
+
+</ProjectImageBlock>
+
+### Collaborating with Other Users to Stay Productive
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t2walkthrough1,
+            alt: "A user flow diagram titled \"(2) Collaborating with other users to stay productive\" showing three mobile screens. 1. Home: A group icon (three people) near the progress bar is circled in red. 2. Group Code: A modal screen prompting the user to \"Enter group code\". The messages icon (envelope) in the bottom navigation bar is circled. 3. Messages: A list of group chats. The top chat, \"Best Group Chat Ever!\", is highlighted in pink with a red circle around its icon, distinguishing it from the grayed-out past chats below it.",
+        },
+    ]}
+    caption={
+        "Users can access their group of friends, or join a group by using the group code provided, and communicate with them using messages. Past group chats of sections you've worked in are gray, while pink chats are ones associated with your current working section."
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t2walkthrough2,
+            alt: "A user flow diagram consisting of three mobile screens illustrating the process of setting a group reward and starting a session. 1. Group Chat: The first screen shows a messaging interface where users with animal avatars discuss plans, with messages like \"How about we go out for coffee together...\". 2. Group Dashboard: The middle screen displays the decided \"Group Reward: Grab coffee together!\" and a \"Today's Progress\" section showing progress bars for three users (You, Jane, John). The home icon in the bottom navigation bar is circled in red, with an arrow pointing to the next screen. 3. Home Screen: The final screen shows the main dashboard with a chicken avatar and a \"Start Working!\" button circled in red.",
+        },
+    ]}
+    caption={
+        "You and others in the group chat can decide what reward you want to set for completing a study session, and once decided, can navigate to the home page to start working in the session. Other group members can change the reward set up until the session begins. After the session starts, the users once again can set the goals they want to achieve during the session, the length of time they have, and the colors of their Pomopets, like in the first focus task."
+    }
+    width={20}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t2walkthrough3,
+            alt: "A user flow diagram illustrating the process of unlocking a group reward. Left: A group chat interface shows a \"Group Reward\" card labeled \"Grab coffee together!\" with a visible lock icon, indicating it is locked. Middle: A sequence showing the \"Reflection\" screen where the user inputs feedback and taps \"Claim Reward!\", leading to a \"Session Complete!!\" screen displaying earned currency and a \"Back to Home\" button. Right: The user returns to the \"Today's Progress\" home screen and then navigates back to the group chat, where the \"Group Reward\" card is now shown without the lock icon, indicating it has been unlocked.",
+        },
+    ]}
+    caption={
+        "After the session ends, the users fill out the reflection and claim their reward, while their group reward remains locked until the complete end of the session. When they navigate back to the home page, they receive their group reward."
+    }
+    width={20}
+    maxHeight={"400px"}
+>
+
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t2walkthrough4,
+            alt: "A user flow diagram consisting of three mobile screens illustrating post-reward interactions. 1. Reward Dashboard: The first screen displays the unlocked \"Group Reward\" of \"Grab coffee together!\" with the back arrow in the top left corner circled in red. 2. Group Chat: The middle screen shows a chat interface where users with animal avatars discuss meeting details (e.g., \"How about the cafe near the bookstore...\"). The shop icon (storefront) in the bottom navigation bar is circled in red. 3. Shop Interface: The final screen displays a shop where users can purchase furniture items, such as tables, using their earned currency (67 coins are visible at the top).",
+        },
+    ]}
+    caption={
+        "Users can talk about their group reward after receiving it, and can use the currency they claimed from the session to buy items to customize their pet's home with."
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: t2walkthrough5,
+            alt: "A user flow diagram illustrating the furniture placement and editing process across four mobile screens. 1. Access Inventory: On the first screen showing the pet's room, the inventory icon (a box) is circled in red. 2. Select Item: An arrow points to the adjacent \"Inventory\" screen, where a table item is selected from a grid. 3. Place Item: An arrow points to the next screen showing the \"Pet's room\" (labeled in red) with the table now placed inside. 4. Edit Room: A final arrow points to a screen showing the room with directional controls (four-way arrows) for positioning the furniture.",
+        },
+    ]}
+    caption={
+        "After purchasing, they can position & orient the furniture by accessing their inventory, and can later change it by editing the room."
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+## Design Research and Key Insights
+
+Our design research began with trying to understand why people would lose motivation and procrastinate on assignments and why they would leave things to do last minute. By doing so, we can reverse engineering ways to make the user more engaged with their work. We also wanted to know if certain motivation methods were popular or not, and if it would be a good consistent source of motivation. To conduct our research, we decided on doing 1:1 in person interviews with our participants. This allows for deep conversations and would allow us to deeply understand how people approach their work.The main demographic for our research are students at the UW who at least have been there for more than a year, as it would mean they had time to adjust to the high education environment, and would have had the opportunity to lose motivation and procrastinate. 
+
+
+### Collaboration over Competition
+
+From our design research, one key insight that came up was the preference of collaboration over competition when it came to a source of motivation. Although there was a general consensus that competition was a source of motivation, participants believed that it was not long term and could potentially become toxic. On the contrary, collaboration was much more preferred as the pressure from working with others is less emotionally taxing compared to competition, and can be a long term motivation. From this insight, we wanted to remove all forms of competition, and to find ways for users to collaborate with other users and friends. This resulted in users in Pomopet collaborating with others during study sessions.
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: insight1,
+            alt: "A mobile app mockup showing a group collaboration screen titled 'Best Group Chat Ever!' with a purple header. The screen displays a 'Group Reward' card reading 'Grab coffee together!' and a 'Today's Progress' section showing three user avatars (You, Jane, John) with progress bars beneath each. A bottom navigation bar shows home, shop, pet room, stats, and messages icons.",
+            caption: "The group collaboration screen allows users to set shared rewards and track each other's progress, fostering teamwork over competition.",
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"400px"}
+>
+
+From our design research, one key insight that came up was the preference of collaboration over competition when it came to a source of motivation. Although there was a general consensus that competition was a source of motivation, participants believed that it was not long term and could potentially become toxic. On the contrary, collaboration was much more preferred as the pressure from working with others is less emotionally taxing compared to competition, and can be a long term motivation. From this insight, we wanted to remove all forms of competition, and to find ways for users to collaborate with other users and friends. This resulted in users in Pomopet collaborating with others during study sessions.
+</ProjectImagesBlock>
+
+
+
+### Value in Internal Motivation
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: insight2,
+            alt: "A mobile app mockup showing a 'Reflection' screen with a form for post-session self-assessment. The screen includes checkboxes under 'What goals did you complete?', and three text input fields labeled 'What went well?', 'What didn't go well?', and 'What can I do better next time?' with placeholder text 'xxxxx'. A large green 'Claim Reward!' button appears at the bottom.",
+            caption: "The reflection screen encourages internal motivation by prompting users to assess their accomplishments and identify areas for growth after each study session.",
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"400px"}
+>
+One participant mentioned that they found value in self-growth and finding satisfaction in accomplishments. They believed that there is motivation in self improvements and bettering oneself. Another user found satisfaction in being able to see progression and accomplishments, similar to something like BeReal or Spotify Wrap. To respond to this, we added ways for users to reflect on their study sessions so they can understand how well they did and how much they accomplished. This is then recorded and users can look back on it.
+</ProjectImagesBlock>
+
+
+
+### Rewards to Encourage Task Completion
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: insight3,
+            alt: "A mobile app mockup showing a 'Session Complete!!' screen with the number 67 displayed next to a gold coin icon, representing the in-app currency reward earned for completing a study session. A large green 'Back to Home' button appears at the bottom.",
+            caption: "The session complete screen rewards users with in-app currency, providing tangible recognition for their productivity efforts.",
+        }
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"400px"}
+>
+Participants generally viewed rewards as a good incentive to encourage task completion and as a sustainable form of motivation. Participants would usually set up rewards that they would treat themselves with after completing their tasks. Other participants also wanted to see something tangible as a result of their hard work after completing tasks. This encouraged us to implement a gamified reward system for completing tasks and also ways for groups to form rewards after completing tasks. This way users have ways to feel rewarded in both the app and in real life.
+</ProjectImagesBlock>
+
+
+## Iterative Design and Key Insights
+
+<ProjectImageBlock
+    image={{
+        src: initPrototype,
+        alt: "An overview of the paper prototype showing multiple hand-drawn screens on paper with sticky notes, depicting the full user flow of the Pomopet app. The screens include goal setting, group chat, timer, session complete, reflection, shop, and pet room interfaces. Two physical plush toy prototypes (yellow bird characters) are shown on the right side of the image.",
+    }}
+    caption={
+        "Our initial paper prototype explored the physical-to-digital interaction, using a plush toy to control the app's timer."
+    }
+    width={8}
+    maxHeight={"400px"}
+>
+
+Our iterative design process began with creating low-fidelity paper prototypes to test the core interaction of physically "squishing" a toy to activate a digital timer. We refined these designs through a heuristic evaluation to address navigation consistency, followed by usability testing with target users to validate our task flows. These evaluations revealed a disconnect between our initial "strict" productivity philosophy and the realistic needs of students, prompting significant changes as we transitioned into our final high-fidelity digital mockup.
+
+</ProjectImageBlock>
+
+
+### Information Over Aesthetic
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: ioa1,
+            alt: "A hand-drawn paper prototype of a goal-setting screen featuring a large bird character avatar with a speech bubble asking 'Before we begin, what are your goals for this session?' with sticky notes representing goal inputs and a Continue button.",
+        },
+        {
+            src: ioa2,
+            alt: "A high-fidelity digital mockup of the same goal-setting screen, now with a clean, minimal interface showing an 'Add a goal' button, a list of current goals like 'Take a walk' and 'Drink water', previous goals section, and a Continue button - with no character avatar present.",
+        },
+    ]}
+    direction={"row"}
+    caption={
+        "We removed the conversational avatar from the goal-setting screen to maximize space and reduce friction when inputting tasks."
+    }
+    width={6}
+    maxHeight={"400px"}
+>
+
+In our initial paper prototype, we incorporated a large character avatar with dialogue bubbles on the goal-setting screen to add personality and guide the user. We thought this would make the app feel more friendly. However, during usability testing, we observed that these large aesthetic elements consumed valuable screen real estate, distracting participants from the primary task of setting their intentions for the session.
+
+Users struggled to focus on their list management because the dialogue elements dominated the interface. In response to this feedback, we pivoted to a "function-first" layout in the digital mockup. We removed the character dialogue entirely from the setup phase, maximizing the screen space for goal management. This reduced friction during the setup phase, ensuring users could see and edit their list clearly before committing to a study session.
+
+
+</ProjectImagesBlock>
+
+### Balancing Discipline with Flexibility
+
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: bdf1,
+            alt: "A hand-drawn sketch with a yellow sticky note displaying a timer concept, representing a rigid design philosophy without pause options.",
+        },
+        {
+            src: bdf2,
+            alt: "A high-fidelity mobile screen showing a countdown timer at \"51:32\". It features a green \"Pause\" button and a red \"Cancel\" button, with a specific counter at the bottom reading \"Pauses Left: 3\", demonstrating the compromise between discipline and flexibility.",
+        },
+    ]}
+    direction={"row"}
+    caption={
+        "To accommodate interruptions without breaking the flow, we added a 'Pause' button with a strict usage limit."
+    }
+    width={6}
+    maxHeight={"400px"}
+>
+
+Our initial design philosophy was rigid as could not pause the timer, reinforcing the idea that the session was solely for productivity. We believed that allowing pauses would encourage procrastination. However, usability testing challenged this assumption when a participant noted that short-term, unavoidable distractions, like phone calls or restroom breaks, would currently force a user to terminate the session entirely, losing their progress.
+
+We realized that our strict approach ignored the realities of a student's environment. We decided to compromise to accommodate real-life circumstances while maintaining our core philosophy. We introduced a "Pause" button but implemented a constraint: users have a limited number of pauses available (e.g., 3 remaining pauses displayed on screen). This provides necessary flexibility for emergencies without allowing the timer to become a tool for procrastination.
+
+
+</ProjectImagesBlock>
+
+### Granular Goal Tracking for Reflection
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: reflection1,
+            alt: "A hand-drawn sketch titled \"Reflection\" asking a generic question, \"Did you complete your activity?\" with simple \"Yes\" and \"No\" checkboxes, followed by open-ended feedback boxes.",
+        },
+        {
+            src: reflection2,
+            alt: "A polished mobile interface where the single question is replaced by a \"What goals did you complete?\" section containing a specific checklist. This is followed by text input fields for feedback and a large green \"Claim Reward!\" button.",
+        },
+    ]}
+    direction={"row"}
+    caption={
+        "The reflection interface was updated from a generic Yes/No question to a specific checklist, allowing users to track exactly which goals were achieved."
+    }
+    width={6}
+    maxHeight={"400px"}
+>
+
+In our early prototypes, the post-session reflection asked the question: "Did you complete your activity?" with simple Yes/No checkboxes. As we iterated, we realized this data was vague and insufficient for users trying to track productivity across sessions involving multiple tasks. There was no way for a user to specify which objectives were met if they had set multiple goals for a single session.
+
+We overhauled the reflection flow in the final design to make the data more actionable. Instead of a single generic question, the app now presents the user's specific goals from that session as a checklist. Users can mark exactly which items were completed, providing granular data that helps them form more accurate study plans in the future.
+
+
+</ProjectImagesBlock>

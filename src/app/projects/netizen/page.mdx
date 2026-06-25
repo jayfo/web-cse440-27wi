@@ -1,0 +1,417 @@
+{/* CSE 440 Project Post Template
+  *
+  * This template aims to guide you in how to use the supported syntax.
+  *
+  * Refer to the assignment description for details on what content is expected.
+  *
+  * If you delete or modify template content that you later find you need,
+  * the original template can also be found in `/src/app/projects/template/page.mdx`.
+  *
+  * Note this template's use of comment syntax.
+  * Curly brackets delineate a code block, within which you can then initiate a comment.
+  * The column of `*` characters has no effect and is included only for readability.
+  */}
+
+{/* Tool Documentation
+  *
+  * This post is primarily formatted in Markdown.
+  * For one example of how to use Markdown, see <https://www.markdownguide.org/>.
+  *
+  * The post then uses [MDX](https://mdxjs.com/) to embedded JSX components.
+  * You are not expected to fully understand these components,
+  * but can just embed them in your Markdown like you would any HTML tag.
+  */}
+
+{/* Project Imports
+  *
+  * These import components you can then use in your post.
+  * You could inspect those components, but this template is intended to be sufficient.
+  *
+  * The full [MUI](https://mui.com/material-ui/getting-started/overview/) component library is also available,
+  * but we do not expect or recommend you will need or want additional components.
+  * If you find the provided components insufficient, we encourage you to check in with the course staff.
+  */}
+
+import { ProjectImageBlock } from "@/components/project/ProjectImageBlock";
+import { ProjectImagesBlock } from "@/components/project/ProjectImagesBlock";
+import { ProjectSubtitle } from "@/components/project/ProjectSubtitle";
+import { ProjectTeamGallery } from "@/components/project/ProjectTeamGallery";
+
+{/* Image Imports
+  *
+  * Every image should be imported via its path in your `images` directory.
+  * - That directory is within `public/images/projects`.
+  * - These imports all reference the `template` project, you will reference your own project directory.
+  * - Give your images meaningful names (e.g., "overview.png").
+  * - Only `.jpg` and `.png` file extensions are supported.
+  * - If an import is not working, double-check that you have the correct file extension.
+  */}
+
+import imageTeamPerson1 from "public/images/projects/netizen/team/dawson2.jpeg";
+import imageTeamPerson2 from "public/images/projects/netizen/team/ty.jpg";
+import imageTeamPerson3 from "public/images/projects/netizen/team/iman.jpg";
+import imageTeamPerson4 from "public/images/projects/netizen/team/weizhe.png";
+import imageTeamPerson5 from "public/images/projects/netizen/team/mason.jpg";
+
+import imageOverview from "public/images/projects/netizen/post/netizen_welcome.png";
+import imageTask1 from "public/images/projects/netizen/post/friendList.png";
+import imageTask2 from "public/images/projects/netizen/post/netizenOverview.png";
+import imageTask3 from "public/images/projects/netizen/post/friendProfilePage.png";
+import imageFriendProfile from "public/images/projects/netizen/post/walkthrough2step2.png";
+import imageMemories from "public/images/projects/netizen/post/memories.png";
+import imageSocialPlatforms from "public/images/projects/netizen/post/socialPlatforms.png";
+import imageGameHistory from "public/images/projects/netizen/post/history.png";
+import imageProfilePrototype from "public/images/projects/netizen/post/ProfilePrototype.jpg";
+import imageMutualFriendshipinit from "public/images/projects/netizen/post/MutualFriendship.png";
+import imageChangeFriendsStatus from "public/images/projects/netizen/post/manageFriendshipSetting.png";
+import imageResearchDesign1 from "public/images/projects/netizen/post/initDesign1.png";
+import imageResearchDesign2 from "public/images/projects/netizen/post/initDesign2.png";
+import imageDocumentation from "public/images/projects/netizen/post/documentation.png";
+
+# Netizen
+
+<ProjectSubtitle>Your little helper for big connections.</ProjectSubtitle>
+
+## Team
+
+{/* The ProjectTeamGallery displays names and images of your project team.
+  * - Split each name across two lines to ensure consistent rendering.
+  * - Consider including pronouns as another line.
+  * - Crop and scale images to be the size of the placeholder (125px x 150px).
+  *   This consistent image size provides a cleaner gallery.
+  */}
+
+<ProjectTeamGallery members={[
+    {
+        name: ["Dawson", "Harris"],
+        photo: imageTeamPerson1,
+    },
+    {
+        name: ["Ty", "Kemple"],
+        photo: imageTeamPerson2,
+    },
+    {
+        name: ["Iman", "Nilforoush"],
+        photo: imageTeamPerson3,
+    },
+    {
+        name: ["Weizhe", "Sun"],
+        photo: imageTeamPerson4,
+    },
+    {
+        name: ["Mason", "Tepper"],
+        photo: imageTeamPerson5,
+    },
+]} />
+
+## Problem and Design Overview
+
+{/* A ProjectImageBlock displays text with an associated image.
+  * - The image is configured through properties on the opening `ProjectImageBlock` tag.
+  * - Text is placed within the opening and closing `ProjectImageBlock` tags.
+  * - In a small browser window, the image will be rendered below the text.
+  * - In a large browser window, the image will be rendered on the right.
+  *
+  * - The width property controls how much of the grid is assigned to the image column.
+  *   Values can be 4 (the smallest image), 6 (half the width of the page), or 8 (the largest image).
+  *
+  * - The maxHeight property controls the rendered height of an image.
+  *   Although the image here is 1200x800, maxHeight limits its rendered height to 400px.
+  *   If not specified, the default maxHeight is 400px.
+  *
+  * Later in the template you will also find examples of the plural `ProjectImagesBlock` tag.
+*/}
+
+<ProjectImageBlock
+    image={{
+        src: imageOverview,
+        alt: "Netizen friends list. A list of all of your friends, whether they are online, what game they are playing, and either how long they have been playing the game or how long they have been offline."
+    }}
+    caption={
+        "The friends list screen shows which of your friends are online and what they are currently doing."
+    }
+    width={4}
+    maxHeight={"400px"}
+>
+
+Online friendships are often categorized as being sporadic, short-lived, and easy to lose track of. 
+Many times a friendship online can be lost solely because someone stops playing a game, or they change their username and profile, 
+or simply because people just drift apart due to extensive periods of no communication. Current solutions to problems like this are 
+sometimes effective - such as Discord's notepad feature, Instagram's close friends list, Steam's ability to invite people to play games 
+together, etc. - but suffer from the exceptional amount of work required to interface with in a meaningful way. 
+
+Finding a solution that is easy to use, and safe, could help to maintain and create new long lasting connections between people. 
+We think that anything that helps to foster community is a generally good thing! Not only that, but losing connections with people 
+can be isolating and damaging, so finding a way to help to prevent that happening (when the friendship is safe and wanted by both parties), is exceptionally important.
+
+
+</ProjectImageBlock>
+
+## Design Walkthrough
+
+Netizen is a tool to help you thrive in an online setting! To accomplish this, Netizen has two main goals: help you recognize and reach
+out to friends online, and to help strengthen those friendships. Netizen integrates your accounts on any major gaming platform 
+(Steam, GOG, PlayStation, etc.) and can be taken on the go to keep you connected to your online friends in whatever setting you prefer.
+Netizens track data about you and your online friends like old username and profile pictures, match history,
+social medias, friends that you have in common with others, and lots more in the hopes of being able to make your online friendships last.
+
+### Strengthen an Online Friendship
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageTask1,
+            alt: "Main screen on the Netizen display. Showcases the user's friends list.",
+        },
+        {
+            src: imageTask3,
+            alt: "The friends profile provide information such as friends information, game history, highlighted memories, and connected accounts.",
+        },
+    ]}
+    direction={"column"}
+    caption={
+        "From the home screen, you can open a friend's profile, review your shared history, and decide what " +
+        "details you want to exchange to rebuild the connection."
+    }
+    width={6}
+    maxHeight={"200px"}
+>
+
+When users first open Netizen, they begin by connecting their existing gaming and social accounts. Once these accounts are linked, 
+Netizen automatically imports their friends from those platforms and populates the home screen. 
+From there, users can open a friend's profile to view basic statistics such as Play Time, Favorite Game, Highlighted Memories, and more. 
+Users can also click on the "Manage Friendship" button to go to the manage friendship screen, where they can block a friend (within Netizen), 
+adjust their closeness level, and set all of the information they would like to share based on the closeness level between them.
+
+</ProjectImagesBlock>
+
+### Recognize and Reach Out to a Friend Online
+
+While playing a game, Netizen notifies users when their friends 
+are in the lobby with them as well as when the last time they played together may be. Even if 
+a user does not recognize this person, they can investigate. Clicking on a friend's profile, 
+gives access to their profile changes, including old usernames or profile pictures. It also gives 
+access to shared game history and memories made together online. Once a user recognizes their friend,
+they can find all of their connected accounts, which allows a user to pull up a QR code that
+can be used to reach out to their online friend!
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageTask3,
+            alt: "Netizen screen showing a friend's profile.",
+        },
+        {
+            src: imageGameHistory,
+            alt: "Netizen screen showing the Game History, memories, and shared statistics with an online friend.",
+        },
+        {
+            src: imageMemories,
+            alt: "Netizen screen showing all the memories made with an online friend.",
+        },
+        {
+            src: imageSocialPlatforms,
+            alt: "Netizen screen showing all of your friend's connected social platforms.",
+        }
+    ]}
+    caption={
+        "Connecting other social and gaming accounts allows you to see a list of all of your online friends. Clicking on a profile shows you information about the friend and memories from your shared in-game experiences."
+    }
+    width={12}
+    maxHeight={"400px"}
+>
+</ProjectImagesBlock>
+
+## Design Research and Key Insights
+
+We started our design research by investigating the challenges people face maintaining online friendships and
+how people want those relationships to evolve, if at all. We conducted interviews with several participants with
+varying levels of online activity. We chose these participants to get a better idea of how people use online spaces
+in different contexts. We made sure our interviews were conversational in nature and conducted in a relaxed environment.
+With this approach, we encouraged the participants to share stories about their experiences with and opinions about
+the online environments they occupy. For the sake of their privacy, we will refer to all participants by pseudonyms.
+
+Cam: a 20-year-old who monitors his socials online and primarily interacts with people he knows in real life
+via Discord and Instagram.
+
+Banana: a 21-year-old who considers themself a gamer. Their online interaction mainly happens on Discord and in online games.
+
+Basil: a 22-year-old drag artist who has a small social media following. They use social media to connect with other artists 
+and friends in their community and around the world.
+
+All of our interviews were conducted over Zoom or Discord calls for the convenience of the participants. During these calls, 
+we had each of the participants share stories from their online experiences to better understand how to improve the process 
+of forming and maintaining online friendships.
+
+### Difficulty Maintaining Online Connections
+
+For people who make friends online, it is difficult to keep track of and stay connected with the people they meet.
+Everyone we intervied had a similar same experience of losing connections. People usually make a lot of friends then 
+forget who they are. This is often due to changing profile pictures and names.
+
+Banana described how they have played games with hundreds of different people that, and how they are constantly forgetting 
+people who are on their friends list. 
+Basil: "no idea" where some of their online friends came from. Especially after some time passes, they're just another 
+username in their friends list."
+Cam: "How did I meet this person? For them, this usually does not matter that much in conversation, but it's just a thought 
+that bugs me in the back of my head."
+
+### Online and In-Person Social Needs
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageResearchDesign1,
+            alt: "Overview sketch from original sketching that showcased a friends profile, the information shown, and an early version of the QR code system to access other connected accounts.",
+            caption: "Overview sketch from original sketching that showcased a friends profile, the information shown, and an early version of the QR code system to access other connected accounts.",
+        },
+        {
+            src: imageResearchDesign2,
+            alt: "Netizen screen showing a friend's profile. Screen is now much more organized with less content and more buttons to see additional information.",
+            caption: "The mutual friendship is connected with amount of information that people share with each other.",
+        },
+    ]}
+    direction={"column"}
+    width={6}
+    maxHeight={"400px"}
+>
+
+Online and in-person friendships occupy different parts of each participant's life and satisfy different social needs. 
+When we asked participants if they would like their online friendships to evolve into in-person friendships, their
+answers were not  yes. Instead, they mention that they just want online friends to 
+stay online, and sometimes they accept online friend to leave. These insights bring us with hints that the
+position and trust level of online friends is different and special, thus maintaining a comfortable distance
+between them may let the friendship even deeper.
+
+Basil has “a few online friendships” that they “would not want to translate into in-person relationships.” 
+To Cam, “online and in-person friendships each occupy a slightly different niche” in their life, and they are okay with it staying that way. 
+Banana is the “sort of person who is happy seeing people come and go” and enjoys meeting new people online.
+</ProjectImagesBlock>
+
+### Pressure to Present an Artifical Personality
+
+Friendships that develop online are difficult to maintain because of artificial pressure created by existing platforms. 
+We had participants speak about their experiences interacting with others online, both when they post their own content
+and consume conetent made by other people.
+
+Basil says that, especially on platforms like Instagram, there is more of a "content creator 
+and content consumer" between people, rather than authentic relationships. While this can be easier 
+on other platforms like Discord, this implies that the people will like you based on how "good"
+the content you share is instead of your personality. 
+Cam says, "a common problem with texting is you do not get tone across," and, "how you communicate 
+... is the biggest concern for online friendships." Since it's harder to express yourself in 
+a way that others will understand, people have to find workarounds to properly maintain their 
+online friendships.
+
+
+## Iterative Design and Key Insights
+
+Once settled on a concept, we went through a long process of iterative design. We started with a physical paper
+prototype that was crafted in order to get a base idea of what our project would actually look like. However, through
+a process of usability and heuristic testing we realized that a lot of our initial design was confusing, or 
+did not function in the way that we wanted it to. Our core mindset was ease of use, and clarity of message, which guided
+our entire iterative process.
+
+### Helping Users Understand How to Use Netizen
+
+<ProjectImageBlock
+    image={{
+        src: imageDocumentation,
+        alt: "The documentation page of Netizen, showing different sections including Overview, Setup, Profile, Manage Friendship, Game History, Memories, Connected Accounts, and Voice Commands.",
+    }}
+    caption={
+        "The documentation helps users to know the basic functions of Netizen and shows how to use Netizen."
+    }
+    width={6}
+    maxHeight={"400px"}
+>
+
+One theme that surfaced over the course of both heuristic evaluation and usability testing 
+was understanding the purpose of Netizen and its features. Participants commented that the 
+setup page and the multiple available options were unclear, so they were likely to just blow 
+past it. From the main screen of Netizen, they found it difficult to navigate because they did not 
+know what it was able to do. They also found some of our word choices, such as "Profile History" 
+and "Memories," to be confusing. With all of this feedback that Netizen was hard to understand, 
+we realized that it was difficult for users to build an effective mental model when using Netizen, 
+and we therefore needed to provide extra documentation from within the design. So, we made setting 
+up Netizen more modular and provided clearer explanations. Then, we added a button leading to a 
+"How-To" screen so that they could get that information in an unobtrusive way. Lastly, we added 
+extra pop-ups that would give explanations and ensure that they did not have to remember the meaning 
+of that terminology in the context of Netizen. 
+
+
+</ProjectImageBlock>
+
+### Clarity and Readability
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageProfilePrototype,
+            alt: "The previous handwritten design of profile page of Netizen, showing profile name, icon, button of Profile Changes, button of Manage Friendship, favorite games, highlighted memories with a list of video memories, button of Game History, and button of connected accounts.",
+        },
+        {
+            src: imageTask3,
+            alt: "The new digital design of profile page of Netizen, showing profile name, icon, button of Profile Changes, button of Manage Friendship, favorite games, highlighted memories with a list of video memories, button of Game History, and button of connected accounts.",
+        },
+    ]}
+    caption={
+        "Iterated from unclear handwritten profile design to digital profile design with a clearer layout to help users understand the functions."
+    }
+    direction={"column"}
+    width={6}
+    maxHeight={"400px"}
+>
+
+Another theme that came up in testing was that the design felt cluttered, and at times, inconsistent. 
+Participants mentioned that it felt strange to have the exit buttons of pop-ups in the top left, 
+but "cancel" buttons in the bottom right. Some of the screens were too cluttered, particularly 
+the profile screen, which made it difficult to parse all of the information available quickly. 
+This was especially problematic if you wanted to read information quickly while simultaneously 
+playing a game. It also made it more difficult and overwhelming to figure out which voice commands 
+were usable at a quick glance. Lastly, participants noted that some of our buttons were checkboxes 
+when they should have been radio buttons, giving a false impression of how many options were allowed 
+to be selected. This feedback made us go back through our design and make sure that each of our 
+screens/pop-ups were consistent with each other and accurately portrayed their purpose. With the 
+updated design, we ultimately felt that the voice controls were not as necessary.
+
+
+</ProjectImagesBlock>
+
+### Access to User Information
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: imageMutualFriendshipinit,
+            alt: "Original sketch of a 'mutual friendship' concept.",
+            caption: "Early concept that showed a mutual-path system where users defined how" 
+            + "close they felt to someone, and the final level was only set when both users agreed.",
+        },
+        {
+            src: imageChangeFriendsStatus,
+            alt: "Netizen page that shows Default Infomation Sharing Settings page, where users can modify their defualt sharing settings.",
+            caption: "Page of default Information Sharing Settings allows users choose their own preferences of the data they want to share with friends in different Tiers."
+        },
+    ]}
+    direction={"column"}
+    width={6}
+    maxHeight={"200px"}
+>
+
+Since Netizen's design focuses on information sharing, we received a lot of feedback on how we 
+decided to display personal information. First, participants found the Tier system confusing and 
+restrictive since the original version did not allow for many customization options. We decided make 
+the friendship levels into a form of presets, where the user could specify what information they want 
+their Acquaintances, New Friends, Known Friends, and Trusted Friends to have access to. We decided 
+that people should only have access to a piece of information if both they and their friend decide 
+to share it with each other, so we also decided to add a "custom" tier option. This gives users better 
+control over how much the people they meet online knows about them and helps to support a mutual flow 
+of information. We were also told that the "memories" feature felt under-integrated, as they were only 
+accessible on a friend's profile page. To address this, we decided to connect memories to their own 
+screen so that you have a place to view all of your memories, regardless of who they're with. The 
+usability tests and feedback we received helped inform us which contexts people want to see and share 
+information about themselves and their online friendships in.
+
+
+</ProjectImagesBlock>

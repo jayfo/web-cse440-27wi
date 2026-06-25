@@ -1,0 +1,338 @@
+import { ProjectImageBlock } from "@/components/project/ProjectImageBlock";
+import { ProjectImagesBlock } from "@/components/project/ProjectImagesBlock";
+import { ProjectSubtitle } from "@/components/project/ProjectSubtitle";
+import { ProjectTeamGallery } from "@/components/project/ProjectTeamGallery";
+
+{/* Image Imports
+  *
+  * Every image should be imported via its path in your `images` directory.
+  * - That directory is within `public/images/projects`.
+  * - These imports all reference the `template` project, you will reference your own project directory.
+  * - Give your images meaningful names (e.g., "overview.png").
+  * - Only `.jpg` and `.png` file extensions are supported.
+  * - If an import is not working, double-check that you have the correct file extension.
+  */}
+
+import imageTeamPerson1 from "public/images/projects/focusflow/team/ani.png";
+import imageTeamPerson2 from "public/images/projects/focusflow/team/chai.png";
+import imageTeamPerson3 from "public/images/projects/focusflow/team/nathan.png";
+import imageTeamPerson4 from "public/images/projects/focusflow/team/shivani.png";
+import imageTeamPerson5 from "public/images/projects/focusflow/team/tamara.png";
+
+import focusflowLogo from "public/images/projects/focusflow/post/logo.png";
+import reflectSummary from "public/images/projects/focusflow/post/reflect-summary.png";
+import reflectPrompts from "public/images/projects/focusflow/post/reflect-prompts.png";
+import planInputs from "public/images/projects/focusflow/post/plan-inputs.png";
+import planGenerated from "public/images/projects/focusflow/post/plan-generated.png";
+import planConflicts from "public/images/projects/focusflow/post/plan-conflicts.png";
+import researchDiary from "public/images/projects/focusflow/post/research-diary.png";
+import researchFocusChart from "public/images/projects/focusflow/post/research-focus-chart.png";
+import paperPrototypeOverview from "public/images/projects/focusflow/post/paper-overview.png";
+import neroBefore from "public/images/projects/focusflow/post/nero-before.png";
+import neroAfter from "public/images/projects/focusflow/post/nero-after.png";
+import reflectOld from "public/images/projects/focusflow/post/reflect-old.png";
+import planOld from "public/images/projects/focusflow/post/plan-old.png";
+import weeklySummary from "public/images/projects/focusflow/post/weekly-summary.png";
+import reflectionPrompts from "public/images/projects/focusflow/post/reflection-prompts.png";
+import neroChat from "public/images/projects/focusflow/post/nero-chat.png";
+
+# FocusFlow
+
+<ProjectSubtitle>AI-supported weekly planning for students</ProjectSubtitle>
+
+## Team
+
+{/* The ProjectTeamGallery displays names and images of your project team.
+  * - Split each name across two lines to ensure consistent rendering.
+  * - Consider including pronouns as another line.
+  * - Crop and scale images to be the size of the placeholder (125px x 150px).
+  *   This consistent image size provides a cleaner gallery.
+  */}
+
+<ProjectTeamGallery members={[
+    {
+        name: ["Anirudh", "Rao"],
+        photo: imageTeamPerson1,
+    },
+    {
+        name: ["Chaitanya", "Sekhar"],
+        photo: imageTeamPerson2,
+    },
+    {
+        name: ["Nathan", "Pao"],
+        photo: imageTeamPerson3,
+    },
+    {
+        name: ["Shivani", "Godse"],
+        photo: imageTeamPerson4,
+    },
+    {
+        name: ["Tamara", "Jaber"],
+        photo: imageTeamPerson5,
+    },
+]} />
+
+## Problem and Design Overview
+
+{/* A ProjectImageBlock displays text with an associated image.
+  * - The image is configured through properties on the opening `ProjectImageBlock` tag.
+  * - Text is placed within the opening and closing `ProjectImageBlock` tags.
+  * - In a small browser window, the image will be rendered below the text.
+  * - In a large browser window, the image will be rendered on the right.
+  *
+  * - The width property controls how much of the grid is assigned to the image column.
+  *   Values can be 4 (the smallest image), 6 (half the width of the page), or 8 (the largest image).
+  *
+  * - The maxHeight property controls the rendered height of an image.
+  *   Although the image here is 1200x800, maxHeight limits its rendered height to 400px.
+  *   If not specified, the default maxHeight is 400px.
+  *
+  * Later in the template you will also find examples of the plural `ProjectImagesBlock` tag.
+*/}
+
+<ProjectImageBlock
+    image={{
+        src: focusflowLogo,
+        alt: "FocusFlow logo representing reflection and adaptive planning."
+    }}
+    caption={
+        "The FocusFlow logo represents Nero’s role in helping students reflect, adapt, and plan their week with clarity."
+    }
+    width={6}
+    maxHeight={"400px"}
+>
+
+Balancing coursework, jobs, social commitments, and personal downtime is a constant challenge for students, and the tools meant to help such as Google Calendar, Canvas, Notes apps, and even memory, often make planning feel more overwhelming than helpful. From our interviews and diary studies, we learned that students rarely struggle with knowing what needs to get done. Instead, they struggle with keeping up when their day changes, estimating how long tasks will actually take, and understanding when they’re realistically able to focus. Existing tools feel rigid, time-consuming, and are easily abandoned once life becomes unpredictable.
+
+FocusFlow is designed to reduce this planning burden by introducing Nero, an AI assistant that helps students generate a weekly schedule based on their upcoming priorities, energy levels, and existing commitments. Rather than manually building their entire calendar from scratch, students can review, accept, or adjust Nero’s proposed schedule, giving them a more flexible starting point that reflects how their week might realistically unfold.
+
+The goal of this approach isn’t to automate planning entirely, but to provide guidance and scaffolding. By combining AI-generated suggestions with student control, FocusFlow aims to make weekly planning feel more approachable, less stressful, and more aligned with how students actually live.
+
+</ProjectImageBlock>
+
+## Design Walkthrough
+
+FocusFlow is organized around a weekly planning flow that begins with reflection and ends with schedule generation. 
+Our two focus tasks highlight this core experience. The first task, **Reflect on Time Spent During the Week**, helps students review how their last week actually went and give Nero meaningful context about their workload and energy levels. 
+The second task, **Generate a Schedule That Fits Priorities**, shows how Nero uses that context and upcoming commitments to draft a realistic weekly plan that students can edit and adapt.
+
+
+### Reflect on Time Spent During the Week
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: reflectSummary,
+            alt: "Reflection summary screen showing time spent on school, work, and personal activities in the past week.",
+            caption: "Students start by reviewing a breakdown of how they spent their time across school, work, and personal activities."
+        },
+        {
+            src: reflectPrompts,
+            alt: "Nero reflection screen prompting the student to describe what felt manageable or overwhelming.",
+            caption: "Nero then prompts students to reflect on what felt sustainable, what caused stress, and what they want to change going into the next week."
+        },
+    ]}
+    direction={"row"}
+    width={6}
+    maxHeight={"400px"}
+>
+
+In this task, students begin the weekly cycle by reviewing how their last week unfolded. 
+Nero presents a summary of completed events and time spent across categories like school, work, 
+and personal activities, alongside simple visual cues to highlight balance or overload. 
+Students then answer a few short reflection prompts about what felt sustainable and what 
+caused stress or burnout. This step gives Nero context that a raw calendar can't capture such 
+as which days felt too packed or which routines actually helped so the upcoming plan can be
+ grounded in how the student *really* experienced their week.
+
+
+</ProjectImagesBlock>
+
+<ProjectImageBlock
+    image={{
+        src: weeklySummary,
+        alt: "Weekly summary screen showing time spent on academic, social, and personal activities."
+    }}
+    caption="Students start by reviewing a breakdown of how they spent their time across school, work, and personal activities."
+    width={6}
+    maxHeight={"400px"}
+/>
+
+<ProjectImageBlock
+    image={{
+        src: reflectionPrompts,
+        alt: "Weekly reflection screen with guided reflection questions."
+    }}
+    caption="Nero then prompts students to reflect on what felt sustainable, what caused stress, and what they want to change going into the next week."
+    width={6}
+    maxHeight={"400px"}
+/>
+
+### Generate a Schedule That Fits Priorities
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: planInputs,
+            alt: "Input screen where the student lists upcoming deadlines, work shifts, and priorities for the week.",
+            caption: "Students share their upcoming deadlines, work shifts, and recurring events so Nero knows what needs to fit into the week."
+        },
+        {
+            src: planGenerated,
+            alt: "Weekly schedule view showing Nero’s first-pass generated schedule.",
+            caption: "Nero generates a tentative weekly schedule that balances classes, focused work blocks, and breaks."
+        },
+        {
+            src: planConflicts,
+            alt: "Schedule view with overlapping events highlighted and options to adjust or move tasks.",
+            caption: "FocusFlow highlights conflicts and suggests adjustments so students can collaboratively refine the plan with Nero."
+        },
+    ]}
+    direction={"row"}
+    width={12}
+    maxHeight={"400px"}
+>
+
+After reflecting with Nero, students move into planning the upcoming week. 
+They first input key details such as deadlines, work shifts, recurring commitments, and how they want to prioritize their time. 
+Nero uses this information to generate a tentative weekly schedule in a vertical, timeline-based layout. 
+Students can scan the proposed schedule, identify conflicts, and use Nero's suggestions or manual edits to adjust the plan. 
+This flow demonstrates how FocusFlow reduces the effort of starting from scratch while still keeping students in control of the final result.
+
+</ProjectImagesBlock>
+
+<ProjectImageBlock
+    image={{
+        src: neroChat,
+        alt: "Chat with Nero where the assistant suggests specific study blocks to add to the schedule."
+    }}
+    caption="Nero suggests specific study blocks based on gaps in the student's schedule and offers quick actions to add them."
+    width={6}
+    maxHeight={"400px"}
+/>
+
+## Design Research and Key Insights
+
+To better understand how students plan, focus, and manage changing responsibilities, we interviewed six UW undergraduates and a diary study with five additional participants.
+ Our goal was to explore how students currently track their time, what challenges disrupt their routines, and how their focus fluctuates throughout the day. 
+ Interviews allowed us to uncover emotional and contextual details like stress, burnout, and feelings of guilt around productivity while the diary study captured patterns that students often forget when reflecting later.
+Together, these methods gave us a richer picture of the gaps in existing tools and what students actually need from a planning system. 
+
+
+### Students’ schedules change constantly, and rigid tools break down quickly
+
+Across both interviews and diary entries, students described their routines as unpredictable. Work shifts move, deadlines shift, and energy levels fluctuate throughout the week. One participant said they “use three different tools and still end up rewriting the whole day” when things change. 
+ This helped us realize that any solution based on fixed schedules or manual upkeep would fail. 
+ Instead, we needed a system that adapts with the student. 
+ This insight shaped our decision to design a flexible, AI-supported flow that recalibrates plans when priorities shift.
+
+### Students misjudge time and energy, leading to stress and late nights
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: researchDiary,
+            alt: "Weekly reflection screen prompting the student to review their past week.",
+            caption: "Reflection interactions helped us understand how students naturally summarize their week and what details they notice or ignore."
+        },
+        {
+            src: researchFocusChart,
+            alt: "Mood-selection interface where students report how they felt overall during the week.",
+            caption: "Mood and focus check-ins revealed differences between students’ perceived energy levels and their actual reported productivity."
+        },
+    ]}
+    direction={"row"}
+    width={8}
+    maxHeight={"400px"}
+>
+
+Interview participants often underestimated how long tasks would take: “I think homework will take one hour and it ends up taking three.” 
+Diary data also revealed mismatches between perceived and actual productivity. Several “night owl” participants logged their lowest focus at night. 
+This pushed us to design features where Nero considers energy patterns and reflects back realistic durations instead of letting students overcommit.
+
+</ProjectImagesBlock>
+
+### Students want support and positive reinforcement, not guilt-driven analytics
+
+Students expressed frustration with tools that make them feel behind or “punished” for missing tasks. 
+They preferred systems that celebrate progress and help them adjust gently. 
+One participant noted they “like doing easy tasks first because it makes me feel accomplished,” identifying the importance of momentum. 
+This insight strongly influenced our tone choices for Nero and inspired lighter and reflective check-ins.
+
+## Iterative Design and Key Insights
+
+Our iterative design process included paper prototyping, heuristic evaluation, usability testing, and finally creating a digital mockup. 
+Early prototyping helped us explore layout options and define Nero’s role within the app. 
+Heuristic evaluation highlighted structural issues like missing navigation and unclear labeling, while usability testing revealed deeper confusion around how to interact with the AI and how the weekly planning flow worked. 
+These cycles helped us refine the interface, clarify the AI’s purpose, and strengthen the overall user journey.
+
+### Missing navigation made core flows confusing
+
+<ProjectImageBlock
+    image={{
+        src: paperPrototypeOverview,
+        alt: "Paper prototype screens laid out showing early versions of reflection, Nero, and weekly planning without clear navigation."
+    }}
+    caption="Our paper prototype highlighted early gaps in navigation. Participants had trouble understanding how to move between reflection, Nero, and planning screens."
+    width={6}
+    maxHeight={"400px"}
+>
+
+Heuristic evaluation revealed violations of “User Control and Freedom” because users had no clear way to move between screens. No menu bar, back buttons, or indicators of where they were in the app.
+ Usability testing confirmed this when multiple participants became stuck, asking, “How do I get back?” or “Where does this icon go?” 
+Iteration: We added a consistent navigation bar, clearer icons, and more visible page titles across the mockup.
+
+</ProjectImageBlock>
+
+### The AI’s purpose was unclear without guidance
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: neroBefore,
+            alt: "Early Nero chat screen with minimal guidance and no explanation of what the assistant can do.",
+            caption: "In early designs, Nero lacked context, leaving students unsure how to interact with the assistant."
+        },
+        {
+            src: neroAfter,
+            alt: "Revised Nero screen featuring onboarding text and suggested prompts for planning and reflection.",
+            caption: "Adding onboarding text and suggested prompts helped students immediately understand how Nero supports planning."
+        },
+    ]}
+    direction={"row"}
+    caption="Clarifying Nero’s role and offering suggested prompts helped students feel more comfortable engaging with the AI."
+    width={6}
+    maxHeight={"400px"}
+>
+
+Early prototypes placed Nero on several screens, but participants didn’t know what to ask or what the AI used to make suggestions. 
+Some asked, “What does this even do?” during testing. The design also violated the “Recognition, Not Recall” heuristic due to minimal labeling. 
+Iteration: We added onboarding text, explanation sections, and suggested prompts to teach students how Nero fits into both reflection and planning.
+
+</ProjectImagesBlock>
+
+### Reflection and planning screens looked too similar and caused confusion
+
+<ProjectImagesBlock
+    images={[
+        {
+            src: reflectOld,
+            alt: "Earlier reflection screen with a layout very similar to planning, causing confusion.",
+            caption: "Students confused reflection screens with planning screens because the layouts were too similar in early iterations."
+        },
+        {
+            src: planOld,
+            alt: "Updated planning screen with clearer headings and distinct visual structure.",
+            caption: "We redesigned the planning layout with clearer cues so students can immediately tell they are planning ahead, not reflecting on the past."
+        },
+    ]}
+    direction={"column"}
+    width={6}
+    maxHeight={"200px"}
+>
+
+Usability participants mixed up reflection pages and weekly check-ins because titles and layouts were nearly identical. 
+One participant asked, “Is this last week or next week?” which caused task breakdowns. 
+Iteration: We separated visual styles, added descriptive headings, and clarified system state so students always know whether they’re reviewing the past or planning ahead.
+
+</ProjectImagesBlock>
