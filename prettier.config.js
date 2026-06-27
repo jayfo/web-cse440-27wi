@@ -1,4 +1,6 @@
 const prettierConfig = {
+  endOfLine: "lf",
+
   plugins: [
     "@ianvs/prettier-plugin-sort-imports",
     "prettier-plugin-packagejson",
