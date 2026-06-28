@@ -1,43 +1,8 @@
-import * as React from "react";
-
-import { ok as assert } from "assert";
-
 import { SiteLinks } from "@/data/SiteLinks";
-import {
-  AssignmentCalendarItem,
-  AwayCalendarItem,
-  CalendarDate,
-  CalendarItem,
-  CalendarWeek,
-  EventCalendarItem,
-  HolidayCalendarItem,
-  LectureCalendarItem,
-  OfficeHourCalendarItem,
-  StudioCalendarItem,
-} from "@/types/CalendarData";
-import {
-  clamp as clampDate,
-  format as datefnsFormat,
-  isValid as datefnsIsValid,
-  parse as datefnsParse,
-  eachDayOfInterval,
-  eachWeekOfInterval,
-  endOfWeek,
-} from "date-fns";
+import { CourseCalendarData } from "@/types/CalendarData";
+import { verifyCalendarDate } from "@/utils/calendarDate";
 
-const dayOfWeekValues = [
-  "Mon",
-  "Tue",
-  "Wed",
-  "Thu",
-  "Fri",
-  "Sat",
-  "Sun",
-] as const;
-type dayOfWeek = (typeof dayOfWeekValues)[number];
-
-// Type for time and location
-export type TimeAndLocation = {
+type TimeAndLocation = {
   time: string;
   location: string;
 };
@@ -78,107 +43,7 @@ const TIME_AND_LOCATION_OFFICE_HOUR_TEANNA: TimeAndLocation = {
   location: "CSE 5th Floor Breakout",
 };
 
-export function parseCalendarDate(calendarDate: CalendarDate): Date {
-  const parsedDate = datefnsParse(calendarDate, "yyyy-MM-dd", new Date());
-  assert(datefnsIsValid(parsedDate), `Invalid date: ${calendarDate}`);
-
-  return parsedDate;
-}
-
-export function formatCalendarDate(
-  calendarDate: CalendarDate,
-  format: string,
-): string {
-  return datefnsFormat(parseCalendarDate(calendarDate), format);
-}
-
-export function calendarDates(): CalendarDate[] {
-  return eachDayOfInterval({
-    start: parseCalendarDate(calendarData.datesOfInstruction.start),
-    end: parseCalendarDate(calendarData.datesOfInstruction.end),
-  }).map((dateCurrent: Date): CalendarDate => {
-    return datefnsFormat(dateCurrent, "yyyy-MM-dd");
-  });
-}
-
-export function calendarWeeks(): CalendarWeek[] {
-  return eachWeekOfInterval({
-    start: parseCalendarDate(calendarData.datesOfInstruction.start),
-    end: parseCalendarDate(calendarData.datesOfInstruction.end),
-  }).map((weekCurrent: Date): CalendarWeek => {
-    return {
-      startDate: datefnsFormat(weekCurrent, "yyyy-MM-dd"),
-      dates: eachDayOfInterval({
-        start: clampDate(weekCurrent, {
-          start: parseCalendarDate(calendarData.datesOfInstruction.start),
-          end: parseCalendarDate(calendarData.datesOfInstruction.end),
-        }),
-        end: clampDate(endOfWeek(weekCurrent), {
-          start: parseCalendarDate(calendarData.datesOfInstruction.start),
-          end: parseCalendarDate(calendarData.datesOfInstruction.end),
-        }),
-      }).map((dateCurrent): CalendarDate => {
-        return datefnsFormat(dateCurrent, "yyyy-MM-dd");
-      }),
-    };
-  });
-}
-
-export function calendarItems(): CalendarItem[] {
-  return [
-    ...Object.values(calendarData.assignments),
-    ...calendarData.aways,
-    ...calendarData.events,
-    ...calendarData.holidays,
-    ...calendarData.lectures,
-    ...calendarData.officeHours,
-    ...calendarData.studios,
-  ];
-}
-
-export function calendarItemsForDate(
-  calendarDate: CalendarDate,
-): CalendarItem[] {
-  return calendarItems().filter(
-    (calendarItemCurrent: CalendarItem): boolean => {
-      if ("date" in calendarItemCurrent) {
-        return calendarDate === calendarItemCurrent.date;
-      } else {
-        return calendarItemCurrent.dates.includes(calendarDate);
-      }
-    },
-  );
-}
-
-function verifyCalendarDate(
-  calendarDate: CalendarDate,
-  dayOfWeek: dayOfWeek,
-): CalendarDate {
-  assert(dayOfWeekValues.includes(dayOfWeek));
-
-  const parsedDate = parseCalendarDate(calendarDate);
-  const parsedDateDayOfWeek = datefnsFormat(parsedDate, "EEE");
-  assert(
-    parsedDateDayOfWeek === dayOfWeek,
-    `Date ${calendarDate} is not ${dayOfWeek}`,
-  );
-
-  return calendarDate;
-}
-
-export const calendarData: {
-  datesOfInstruction: {
-    start: CalendarDate;
-    end: CalendarDate;
-  };
-  holidays: HolidayCalendarItem[];
-  lectures: LectureCalendarItem[];
-  studios: StudioCalendarItem[];
-  events: EventCalendarItem[];
-  aways: AwayCalendarItem[];
-  officeHours: OfficeHourCalendarItem[];
-  assignments: { [key: string]: AssignmentCalendarItem };
-} = {
+export const calendarData: CourseCalendarData = {
   datesOfInstruction: {
     start: verifyCalendarDate("2025-09-24", "Wed"),
     end: verifyCalendarDate("2025-12-08", "Mon"),

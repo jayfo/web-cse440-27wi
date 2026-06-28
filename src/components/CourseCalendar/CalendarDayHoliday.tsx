@@ -1,6 +1,7 @@
 import * as React from "react";
 
-import { CalendarItem, filterHolidayCalendarItems } from "@/types/CalendarData";
+import { CalendarItem } from "@/types/CalendarData";
+import { filterHolidayCalendarItems } from "@/utils/calendarData";
 import { Grid } from "@mui/material";
 
 export const CalendarDayHoliday: React.FunctionComponent<{

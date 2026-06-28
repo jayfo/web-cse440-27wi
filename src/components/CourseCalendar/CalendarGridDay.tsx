@@ -9,14 +9,17 @@ import { CalendarDayHoliday } from "@/components/CourseCalendar/CalendarDayHolid
 import { CalendarDayLecture } from "@/components/CourseCalendar/CalendarDayLecture";
 import { CalendarDayOfficeHour } from "@/components/CourseCalendar/CalendarDayOfficeHour";
 import { CalendarDayStudio } from "@/components/CourseCalendar/CalendarDayStudio";
-import { formatCalendarDate, parseCalendarDate } from "@/data/CalendarData";
 import {
   CalendarDate,
   CalendarItem,
   CalendarWeek,
-  filterAssignmentCalendarItems,
   HolidayCalendarItem,
 } from "@/types/CalendarData";
+import { filterAssignmentCalendarItems } from "@/utils/calendarData";
+import {
+  formatCalendarDate,
+  parseCalendarDate,
+} from "@/utils/calendarDate";
 import { idAnchorText } from "@/utils/idAnchorText";
 import { ExpandCircleDownOutlined } from "@mui/icons-material";
 import { Box, Collapse, Grid, Paper, Typography } from "@mui/material";

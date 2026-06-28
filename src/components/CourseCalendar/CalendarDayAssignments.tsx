@@ -2,10 +2,8 @@ import * as React from "react";
 
 import { CalendarItemAssignmentCanvasDueTime } from "@/components/CourseCalendar/CalendarItemAssignmentCanvasDueTime";
 import { AppLink } from "@/components/links/AppLink";
-import {
-  CalendarItem,
-  filterAssignmentCalendarItems,
-} from "@/types/CalendarData";
+import { CalendarItem } from "@/types/CalendarData";
+import { filterAssignmentCalendarItems } from "@/utils/calendarData";
 import { Grid } from "@mui/material";
 
 export const CalendarDayAssignments: React.FunctionComponent<{

@@ -1,5 +1,3 @@
-import * as React from "react";
-
 /**
  * Type for links.
  */
@@ -133,58 +131,16 @@ export type CalendarItem =
   | OfficeHourCalendarItem
   | StudioCalendarItem;
 
-export function filterAssignmentCalendarItems(
-  calendarItems: CalendarItem[],
-): AssignmentCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "assignment";
-  }) as AssignmentCalendarItem[];
-}
-
-export function filterAwayCalendarItems(
-  calendarItems: CalendarItem[],
-): AwayCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "away";
-  }) as AwayCalendarItem[];
-}
-
-export function filterEventCalendarItems(
-  calendarItems: CalendarItem[],
-): EventCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "event";
-  }) as EventCalendarItem[];
-}
-
-export function filterHolidayCalendarItems(
-  calendarItems: CalendarItem[],
-): HolidayCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "holiday";
-  }) as HolidayCalendarItem[];
-}
-
-export function filterLectureCalendarItems(
-  calendarItems: CalendarItem[],
-): LectureCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "lecture";
-  }) as LectureCalendarItem[];
-}
-
-export function filterOfficeHourCalendarItems(
-  calendarItems: CalendarItem[],
-): OfficeHourCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "officeHour";
-  }) as OfficeHourCalendarItem[];
-}
-
-export function filterStudioCalendarItems(
-  calendarItems: CalendarItem[],
-): StudioCalendarItem[] {
-  return calendarItems.filter((calendarItemCurrent: CalendarItem): boolean => {
-    return calendarItemCurrent.type === "studio";
-  }) as StudioCalendarItem[];
-}
+export type CourseCalendarData = {
+  datesOfInstruction: {
+    start: CalendarDate;
+    end: CalendarDate;
+  };
+  holidays: HolidayCalendarItem[];
+  lectures: LectureCalendarItem[];
+  studios: StudioCalendarItem[];
+  events: EventCalendarItem[];
+  aways: AwayCalendarItem[];
+  officeHours: OfficeHourCalendarItem[];
+  assignments: { [key: string]: AssignmentCalendarItem };
+};

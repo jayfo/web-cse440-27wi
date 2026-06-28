@@ -2,8 +2,9 @@
 
 import * as React from "react";
 
+import { calendarData } from "@/data/CalendarData";
 import { CalendarGridWeek } from "@/components/CourseCalendar/CalendarGridWeek";
-import { calendarWeeks } from "@/data/CalendarData";
+import { calendarWeeks } from "@/utils/calendarData";
 import { Grid } from "@mui/material";
 
 export const CALENDAR_DATE_FORMAT = "EEE MMM d";
@@ -11,7 +12,7 @@ export const CALENDAR_DATE_FORMAT = "EEE MMM d";
 export const CourseCalendar: React.FunctionComponent = () => {
   return (
     <Grid container>
-      {calendarWeeks().map((calendarWeekCurrent, calendarWeekIndex: number) => {
+      {calendarWeeks(calendarData).map((calendarWeekCurrent, calendarWeekIndex: number) => {
         return (
           <React.Fragment key={calendarWeekIndex}>
             <CalendarGridWeek

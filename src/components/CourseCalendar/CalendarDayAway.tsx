@@ -1,6 +1,7 @@
 import * as React from "react";
 
-import { CalendarItem, filterAwayCalendarItems } from "@/types/CalendarData";
+import { CalendarItem } from "@/types/CalendarData";
+import { filterAwayCalendarItems } from "@/utils/calendarData";
 import { Grid } from "@mui/material";
 
 export const CalendarDayAway: React.FunctionComponent<{

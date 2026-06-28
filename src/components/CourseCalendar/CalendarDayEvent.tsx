@@ -2,7 +2,8 @@ import * as React from "react";
 
 import { CalendarItemSlides } from "@/components/CourseCalendar/CalendarItemSlides";
 import { CalendarItemTimeAndLocations } from "@/components/CourseCalendar/CalendarItemTimeAndLocations";
-import { CalendarItem, filterEventCalendarItems } from "@/types/CalendarData";
+import { CalendarItem } from "@/types/CalendarData";
+import { filterEventCalendarItems } from "@/utils/calendarData";
 import { Grid } from "@mui/material";
 
 export const CalendarDayEvent: React.FunctionComponent<{
