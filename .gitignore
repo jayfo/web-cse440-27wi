@@ -24,3 +24,6 @@ next-env.d.ts
 # Test output.
 /playwright-report/
 /test-results/
+
+# Materials that are not part of the website.
+/materials/
