@@ -15,11 +15,11 @@ const TIME_AND_LOCATION_LECTURE: TimeAndLocation = {
 const TIME_AND_LOCATIONS_SECTION: TimeAndLocation[] = [
   {
     time: "11:30 - 12:20",
-    location: "MGH 058",
+    location: "ECE 031",
   },
   {
     time: "1:30 - 2:20",
-    location: "MGH 058",
+    location: "MGH 242",
   },
 ];
 
@@ -45,25 +45,20 @@ const TIME_AND_LOCATION_OFFICE_HOUR_TEANNA: TimeAndLocation = {
 
 export const calendarData: CourseCalendarData = {
   datesOfInstruction: {
-    start: verifyCalendarDate("2025-09-24", "Wed"),
-    end: verifyCalendarDate("2025-12-08", "Mon"),
+    start: verifyCalendarDate("2027-01-04", "Mon"),
+    end: verifyCalendarDate("2027-03-19", "Fri"),
   },
 
   holidays: [
     {
       type: "holiday",
-      title: "Veterans Day",
-      date: verifyCalendarDate("2025-11-11", "Tue"),
+      title: "Martin Luther King Jr. Day",
+      date: verifyCalendarDate("2027-01-18", "Mon"),
     },
     {
       type: "holiday",
-      title: "Thanksgiving",
-      date: verifyCalendarDate("2025-11-27", "Thu"),
-    },
-    {
-      type: "holiday",
-      title: "Native American Heritage Day",
-      date: verifyCalendarDate("2025-11-28", "Fri"),
+      title: "Presidents Day",
+      date: verifyCalendarDate("2027-02-15", "Mon"),
     },
   ],
 
