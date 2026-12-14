@@ -22,9 +22,8 @@ export const CalendarItemTimeAndLocations: React.FunctionComponent<{
   return entries.map(
     ({ sectionId, timeAndLocation }, index): React.ReactElement => (
       <Box key={index} sx={{ fontSize: "0.875rem" }}>
-        {sectionId && <Box>Section {sectionId}</Box>}
-        <Box>{timeAndLocation.time}</Box>
-        <Box>{timeAndLocation.location}</Box>
+        {sectionId && `${sectionId}: `}
+        {timeAndLocation.time}, {timeAndLocation.location}
       </Box>
     ),
   );

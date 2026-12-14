@@ -28,7 +28,7 @@ const TIME_AND_LOCATION_EXAM_QA: TimeAndLocation = {
 };
 
 const TIME_AND_LOCATION_POSTER_SESSION: TimeAndLocation = {
-  time: "11:00 to 12:00",
+  time: TIME_AND_LOCATION_LECTURE.time,
   location: "CSE Atrium",
 };
 
@@ -45,7 +45,7 @@ const TIME_AND_LOCATION_OFFICE_HOUR_TEANNA: TimeAndLocation = {
 export const calendarData: CourseCalendarData = {
   datesOfInstruction: {
     start: verifyCalendarDate("2027-01-04", "Mon"),
-    end: verifyCalendarDate("2027-03-19", "Fri"),
+    end: verifyCalendarDate("2027-03-12", "Fri"),
   },
 
   timeAndLocationLecture: TIME_AND_LOCATION_LECTURE,
@@ -67,93 +67,132 @@ export const calendarData: CourseCalendarData = {
   lectures: [
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-09-25", "Thu"),
+      date: verifyCalendarDate("2027-01-05", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Introduction and Overview",
-      slides: "https://canvas.uw.edu/files/139097581/",
+      // title: "Introduction and Overview",
+      title: "Lecture: TBD",
     },
     //
     // Studio Lecture
     //
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-02", "Thu"),
+      date: verifyCalendarDate("2027-01-07", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Design Diamond",
-      slides: "https://canvas.uw.edu/files/139426346",
+      // title: "Design Diamond",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-07", "Tue"),
+      date: verifyCalendarDate("2027-01-12", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Design Research",
-      slides: "https://canvas.uw.edu/files/139639451/",
+      // title: "Introduction to Critique",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-09", "Thu"),
+      date: verifyCalendarDate("2027-01-14", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Design of Everyday Things",
-      slides: "https://canvas.uw.edu/files/139792644/",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-14", "Tue"),
+      date: verifyCalendarDate("2027-01-19", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Design of Everyday Things",
-      slides: "https://canvas.uw.edu/files/139792644/",
+      // title: "Design Research",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-16", "Thu"),
+      date: verifyCalendarDate("2027-01-21", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Task Analysis",
-      slides: "https://canvas.uw.edu/files/140111397/",
+      // title: "Design of Everyday Things",
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-01-26", "Tue"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      // title: "Design of Everyday Things",
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-01-28", "Thu"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      // title: "Task Analysis",
+      title: "Lecture: TBD",
     },
     //
     // Studio Lecture
     //
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-10-23", "Thu"),
+      date: verifyCalendarDate("2027-02-02", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Storyboarding and Paper Prototyping",
-      slides: "https://canvas.uw.edu/files/140457549/",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-11-04", "Tue"),
+      date: verifyCalendarDate("2027-02-04", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Models and Human Performance",
-      slides: "https://canvas.uw.edu/files/141069214/",
+      // title: "Storyboarding and Paper Prototyping",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-11-06", "Thu"),
+      date: verifyCalendarDate("2027-02-09", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Inspection and Usability Testing",
-      slides: "https://canvas.uw.edu/files/141177552/",
+      // title: "Design Meetings",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-11-13", "Thu"),
+      date: verifyCalendarDate("2027-02-11", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Patterns and Interface Implementation",
-      slides: "https://canvas.uw.edu/files/141398087/",
+      // title: "Design Meetings",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-11-20", "Thu"),
+      date: verifyCalendarDate("2027-02-16", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Designing for Diverse Needs",
-      slides: "https://canvas.uw.edu/files/141860835/",
+      // title: "Models and Human Performance",
+      title: "Lecture: TBD",
     },
     {
       type: "lecture",
-      date: verifyCalendarDate("2025-11-25", "Tue"),
+      date: verifyCalendarDate("2027-02-18", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "History",
-      slides: "https://canvas.uw.edu/files/142286940/",
+      // title: "Inspection and Usability Testing",
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-02-25", "Thu"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      // title: "Patterns and Interface Implementation",
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-03-02", "Tue"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-03-04", "Thu"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      // title: "Designing for Diverse Needs",
+      title: "Lecture: TBD",
+    },
+    {
+      type: "lecture",
+      date: verifyCalendarDate("2027-03-09", "Tue"),
+      timeAndLocation: TIME_AND_LOCATION_LECTURE,
+      // title: "History",
+      title: "Lecture: TBD",
     },
   ],
 
@@ -161,59 +200,24 @@ export const calendarData: CourseCalendarData = {
     {
       type: "studio",
       dates: [
-        verifyCalendarDate("2025-09-26", "Fri"),
-        verifyCalendarDate("2025-10-03", "Fri"),
-        verifyCalendarDate("2025-10-10", "Fri"),
-        verifyCalendarDate("2025-10-17", "Fri"),
-        verifyCalendarDate("2025-10-24", "Fri"),
-        verifyCalendarDate("2025-11-07", "Fri"),
-        verifyCalendarDate("2025-11-14", "Fri"),
-        verifyCalendarDate("2025-11-21", "Fri"),
-        // verifyCalendarDate("2025-12-05", "Fri"),
+        verifyCalendarDate("2027-01-08", "Fri"),
+        verifyCalendarDate("2027-01-15", "Fri"),
+        verifyCalendarDate("2027-01-22", "Fri"),
+        verifyCalendarDate("2027-01-29", "Fri"),
+        verifyCalendarDate("2027-02-05", "Fri"),
+        verifyCalendarDate("2027-02-19", "Fri"),
+        verifyCalendarDate("2027-02-26", "Fri"),
+        verifyCalendarDate("2027-03-05", "Fri"),
       ],
       timeAndLocationSections: TIME_AND_LOCATION_SECTIONS,
-      title: "Studio",
+      // title: "Studio",
+      title: "Section",
     },
     {
       type: "studio",
-      date: verifyCalendarDate("2025-09-30", "Tue"),
-      timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Introduction to Critique",
-      slides: "https://canvas.uw.edu/files/139307011",
-    },
-    {
-      type: "studio",
-      dates: [verifyCalendarDate("2025-10-21", "Tue")],
-      timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Studio",
-      // slides: "https://canvas.uw.edu/files/125633734/",
-    },
-    {
-      type: "studio",
-      date: verifyCalendarDate("2025-12-02", "Tue"),
-      timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Studio",
-      slides: "https://canvas.uw.edu/files/142314410/",
-    },
-    {
-      type: "studio",
-      date: verifyCalendarDate("2025-12-04", "Thu"),
-      timeAndLocation: TIME_AND_LOCATION_LECTURE,
-      title: "Studio",
-    },
-    {
-      type: "studio",
-      title: "Design Meetings",
-      dates: [
-        verifyCalendarDate("2025-10-28", "Tue"),
-        verifyCalendarDate("2025-10-30", "Thu"),
-      ],
-      timeAndLocation: TIME_AND_LOCATION_LECTURE,
-    },
-    {
-      type: "studio",
-      title: "Design Meetings",
-      date: verifyCalendarDate("2025-10-31", "Fri"),
+      // title: "Design Meetings",
+      title: "Section",
+      date: verifyCalendarDate("2027-02-12", "Fri"),
       timeAndLocationSections: TIME_AND_LOCATION_SECTIONS,
     },
   ],
@@ -222,20 +226,19 @@ export const calendarData: CourseCalendarData = {
     {
       type: "event",
       title: "Exam Q&A",
-      date: verifyCalendarDate("2025-11-17", "Mon"),
+      date: verifyCalendarDate("2027-02-22", "Mon"),
       timeAndLocation: TIME_AND_LOCATION_EXAM_QA,
-      slides: "https://canvas.uw.edu/files/141410815/",
     },
     {
       type: "event",
       title: "Exam",
-      date: verifyCalendarDate("2025-11-18", "Tue"),
+      date: verifyCalendarDate("2027-02-23", "Tue"),
       timeAndLocation: TIME_AND_LOCATION_LECTURE,
     },
     {
       type: "event",
       title: "Poster Session",
-      date: verifyCalendarDate("2025-12-08", "Mon"),
+      date: verifyCalendarDate("2027-03-11", "Thu"),
       timeAndLocation: TIME_AND_LOCATION_POSTER_SESSION,
     },
   ],
@@ -244,10 +247,7 @@ export const calendarData: CourseCalendarData = {
     {
       type: "away",
       title: "James Away",
-      dates: [
-        verifyCalendarDate("2025-10-20", "Mon"),
-        verifyCalendarDate("2025-10-21", "Tue"),
-      ],
+      dates: [],
     },
     {
       type: "away",
@@ -262,341 +262,287 @@ export const calendarData: CourseCalendarData = {
   ],
 
   officeHours: [
-    {
-      type: "officeHour",
-      title: "Office Hour: Jesse",
-      timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_JESSE,
-      dates: [
-        verifyCalendarDate("2025-10-01", "Wed"),
-        verifyCalendarDate("2025-10-08", "Wed"),
-        verifyCalendarDate("2025-10-15", "Wed"),
-        verifyCalendarDate("2025-10-22", "Wed"),
-        verifyCalendarDate("2025-10-29", "Wed"),
-        verifyCalendarDate("2025-11-05", "Wed"),
-        verifyCalendarDate("2025-11-12", "Wed"),
-        // verifyCalendarDate("2025-11-19", "Wed"), // Exam Grading
-        verifyCalendarDate("2025-11-26", "Wed"),
-        verifyCalendarDate("2025-12-03", "Wed"),
-      ],
-    },
-    {
-      type: "officeHour",
-      title: "Office Hour: Teanna",
-      timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_TEANNA,
-      dates: [
-        verifyCalendarDate("2025-10-02", "Thu"),
-        verifyCalendarDate("2025-10-09", "Thu"),
-        verifyCalendarDate("2025-10-16", "Thu"),
-        verifyCalendarDate("2025-10-23", "Thu"),
-        verifyCalendarDate("2025-10-30", "Thu"),
-        verifyCalendarDate("2025-11-06", "Thu"),
-        verifyCalendarDate("2025-11-13", "Thu"),
-        verifyCalendarDate("2025-11-20", "Thu"),
-        // verifyCalendarDate("2025-11-27", "Thu"), // Thanksgiving
-        verifyCalendarDate("2025-12-04", "Thu"),
-      ],
-    },
+    // {
+    //   type: "officeHour",
+    //   title: "Office Hour: Jesse",
+    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_JESSE,
+    //   dates: [
+    //     verifyCalendarDate("2027-01-13", "Wed"),
+    //     verifyCalendarDate("2027-01-20", "Wed"),
+    //     verifyCalendarDate("2027-01-27", "Wed"),
+    //     verifyCalendarDate("2027-02-03", "Wed"),
+    //     verifyCalendarDate("2027-02-10", "Wed"),
+    //     verifyCalendarDate("2027-02-17", "Wed"),
+    //     verifyCalendarDate("2027-02-24", "Wed"),
+    //     // verifyCalendarDate("2027-03-03", "Wed"), // Exam Grading
+    //     verifyCalendarDate("2027-03-10", "Wed"),
+    //   ],
+    // },
+    // {
+    //   type: "officeHour",
+    //   title: "Office Hour: Teanna",
+    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_TEANNA,
+    //   dates: [
+    //     verifyCalendarDate("2027-01-14", "Thu"),
+    //     verifyCalendarDate("2027-01-21", "Thu"),
+    //     verifyCalendarDate("2027-01-28", "Thu"),
+    //     verifyCalendarDate("2027-02-04", "Thu"),
+    //     verifyCalendarDate("2027-02-11", "Thu"),
+    //     verifyCalendarDate("2027-02-18", "Thu"),
+    //     verifyCalendarDate("2027-02-25", "Thu"),
+    //     verifyCalendarDate("2027-03-04", "Thu"),
+    //     verifyCalendarDate("2027-03-11", "Thu"),
+    //   ],
+    // },
   ],
 
   assignments: {
-    //
-    // Assignment 0
-    //
-    assignment_0: {
-      type: "assignment",
-      title: "Assignment 0: Introduction Slide",
-      link: SiteLinks.assignment_0_top.href,
-      date: verifyCalendarDate("2025-10-01", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1746586/assignments/9634757",
-    },
+    // //
+    // // Assignment 0
+    // //
+    // assignment_0: {
+    // type: "assignment",
+    // title: "Assignment 0: Introduction Slide",
+    // link: SiteLinks.assignment_0_top.href,
+    // date: verifyCalendarDate("2027-01-13", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
 
-    //
-    // Milestone 1
-    //
-    assignment_1_1: {
-      type: "assignment",
-      title: "Assignment 1.1: Individual Brainstorm",
-      link: SiteLinks.assignment_1_1_top.href,
-      date: verifyCalendarDate("2025-09-25", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "10:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688263",
-    },
-    assignment_1_2: {
-      type: "assignment",
-      title: "Assignment 1.2: Group Proposals",
-      link: SiteLinks.assignment_1_2_top.href,
-      date: verifyCalendarDate("2025-09-29", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688264",
-    },
-    assignment_1_3: {
-      type: "assignment",
-      title: "Assignment 1.3: Final Proposal",
-      link: SiteLinks.assignment_1_3_top.href,
-      date: verifyCalendarDate("2025-10-02", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688265",
-    },
-    assignment_1_4: {
-      type: "assignment",
-      title: "Assignment 1.4: Design Ideation",
-      link: SiteLinks.assignment_1_4_top.href,
-      date: verifyCalendarDate("2025-10-03", "Fri"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688266",
-    },
-    milestone_1_report: {
-      type: "assignment",
-      title: "Milestone 1: Report",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-10-06", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688282",
-    },
-    milestone_1_contribution_statement: {
-      type: "assignment",
-      title: "Milestone 1: Contribution Statement",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-10-08", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688281",
-    },
+    // //
+    // // Milestone 1
+    // //
+    // assignment_1_1: {
+    // type: "assignment",
+    // title: "Assignment 1.1: Individual Brainstorm",
+    // link: SiteLinks.assignment_1_1_top.href,
+    // date: verifyCalendarDate("2027-01-05", "Tue"),
+    // submission: "canvas",
+    // submitCanvasTime: "10:00pm",
+    // },
+    // assignment_1_2: {
+    // type: "assignment",
+    // title: "Assignment 1.2: Group Proposals",
+    // link: SiteLinks.assignment_1_2_top.href,
+    // date: verifyCalendarDate("2027-01-11", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_1_3: {
+    // type: "assignment",
+    // title: "Assignment 1.3: Final Proposal",
+    // link: SiteLinks.assignment_1_3_top.href,
+    // date: verifyCalendarDate("2027-01-14", "Thu"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_1_4: {
+    // type: "assignment",
+    // title: "Assignment 1.4: Design Ideation",
+    // link: SiteLinks.assignment_1_4_top.href,
+    // date: verifyCalendarDate("2027-01-15", "Fri"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
+    // milestone_1_report: {
+    // type: "assignment",
+    // title: "Milestone 1: Report",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-01-19", "Tue"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_1_contribution_statement: {
+    // type: "assignment",
+    // title: "Milestone 1: Contribution Statement",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-01-20", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
 
-    //
-    // Milestone 2
-    //
-    assignment_2_1: {
-      type: "assignment",
-      title: "Assignment 2.1: Design Research Plan",
-      link: SiteLinks.assignment_2_1_top.href,
-      date: verifyCalendarDate("2025-10-09", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688267",
-    },
-    assignment_2_2: {
-      type: "assignment",
-      title: "Assignment 2.2: Design Research Check-In",
-      link: SiteLinks.assignment_2_2_top.href,
-      date: verifyCalendarDate("2025-10-16", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688268",
-    },
-    milestone_2_report: {
-      type: "assignment",
-      title: "Milestone 2: Report",
-      link: SiteLinks.milestone_2_report_top.href,
-      date: verifyCalendarDate("2025-10-20", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688284",
-    },
-    milestone_2_contribution_statement: {
-      type: "assignment",
-      title: "Milestone 2: Contribution Statement",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-10-22", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688283",
-    },
+    // //
+    // // Milestone 2
+    // //
+    // assignment_2_1: {
+    // type: "assignment",
+    // title: "Assignment 2.1: Design Research Plan",
+    // link: SiteLinks.assignment_2_1_top.href,
+    // date: verifyCalendarDate("2027-01-21", "Thu"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_2_2: {
+    // type: "assignment",
+    // title: "Assignment 2.2: Design Research Check-In",
+    // link: SiteLinks.assignment_2_2_top.href,
+    // date: verifyCalendarDate("2027-01-28", "Thu"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_2_report: {
+    // type: "assignment",
+    // title: "Milestone 2: Report",
+    // link: SiteLinks.milestone_2_report_top.href,
+    // date: verifyCalendarDate("2027-02-01", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_2_contribution_statement: {
+    // type: "assignment",
+    // title: "Milestone 2: Contribution Statement",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-02-03", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
 
-    //
-    // Milestone 3
-    //
-    assignment_3_1: {
-      type: "assignment",
-      title: "Assignment 3.1: Task Review",
-      link: SiteLinks.assignment_3_1_top.href,
-      date: verifyCalendarDate("2025-10-23", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688269",
-    },
-    assignment_3_2: {
-      type: "assignment",
-      title: "Assignment 3.2: Design Review",
-      link: SiteLinks.assignment_3_2_top.href,
-      date: verifyCalendarDate("2025-10-27", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688270",
-    },
-    assignment_3_3: {
-      type: "assignment",
-      title: "Assignment 3.3: Design Meeting Reflection",
-      link: SiteLinks.assignment_3_3_top.href,
-      date: verifyCalendarDate("2025-11-01", "Sat"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10802466",
-    },
-    assignment_3_4: {
-      type: "assignment",
-      title: "Assignment 3.4: Scenarios and Storyboards",
-      link: SiteLinks.assignment_3_4_top.href,
-      date: verifyCalendarDate("2025-11-04", "Tue"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688271",
-    },
-    milestone_3_report: {
-      type: "assignment",
-      title: "Milestone 3: Report",
-      link: SiteLinks.milestone_3_report_top.href,
-      date: verifyCalendarDate("2025-11-07", "Fri"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688286",
-    },
-    milestone_3_contribution_statement: {
-      type: "assignment",
-      title: "Milestone 3: Contribution Statement",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-11-09", "Sun"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688285",
-    },
+    // //
+    // // Milestone 3
+    // //
+    // assignment_3_1: {
+    // type: "assignment",
+    // title: "Assignment 3.1: Task Review",
+    // link: SiteLinks.assignment_3_1_top.href,
+    // date: verifyCalendarDate("2027-02-04", "Thu"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_3_2: {
+    // type: "assignment",
+    // title: "Assignment 3.2: Design Review",
+    // link: SiteLinks.assignment_3_2_top.href,
+    // date: verifyCalendarDate("2027-02-08", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_3_3: {
+    // type: "assignment",
+    // title: "Assignment 3.3: Design Meeting Reflection",
+    // link: SiteLinks.assignment_3_3_top.href,
+    // date: verifyCalendarDate("2027-02-13", "Sat"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_3_4: {
+    // type: "assignment",
+    // title: "Assignment 3.4: Scenarios and Storyboards",
+    // link: SiteLinks.assignment_3_4_top.href,
+    // date: verifyCalendarDate("2027-02-16", "Tue"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_3_report: {
+    // type: "assignment",
+    // title: "Milestone 3: Report",
+    // link: SiteLinks.milestone_3_report_top.href,
+    // date: verifyCalendarDate("2027-02-19", "Fri"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_3_contribution_statement: {
+    // type: "assignment",
+    // title: "Milestone 3: Contribution Statement",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-02-21", "Sun"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
 
-    //
-    // Milestone 4
-    //
-    assignment_4_1: {
-      type: "assignment",
-      title: "Assignment 4.1: Paper Prototype",
-      link: SiteLinks.assignment_4_1_top.href,
-      date: verifyCalendarDate("2025-11-11", "Tue"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688272",
-    },
-    assignment_4_2: {
-      type: "assignment",
-      title: "Assignment 4.2: Heuristic Evaluation",
-      link: SiteLinks.assignment_4_2_top.href,
-      date: verifyCalendarDate("2025-11-13", "Thu"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688273",
-    },
-    assignment_4_3: {
-      type: "assignment",
-      title: "Assignment 4.3: Usability Testing",
-      link: SiteLinks.assignment_4_3_top.href,
-      date: verifyCalendarDate("2025-11-24", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688274",
-    },
-    milestone_4_report: {
-      type: "assignment",
-      title: "Milestone 4: Report",
-      link: SiteLinks.milestone_4_report_top.href,
-      date: verifyCalendarDate("2025-11-26", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688288",
-    },
-    milestone_4_contribution_statement: {
-      type: "assignment",
-      title: "Milestone 4: Contribution Statement",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-11-28", "Fri"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688287",
-    },
+    // //
+    // // Milestone 4
+    // //
+    // assignment_4_1: {
+    // type: "assignment",
+    // title: "Assignment 4.1: Paper Prototype",
+    // link: SiteLinks.assignment_4_1_top.href,
+    // date: verifyCalendarDate("2027-02-23", "Tue"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_4_2: {
+    // type: "assignment",
+    // title: "Assignment 4.2: Heuristic Evaluation",
+    // link: SiteLinks.assignment_4_2_top.href,
+    // date: verifyCalendarDate("2027-02-25", "Thu"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_4_3: {
+    // type: "assignment",
+    // title: "Assignment 4.3: Usability Testing",
+    // link: SiteLinks.assignment_4_3_top.href,
+    // date: verifyCalendarDate("2027-03-08", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // milestone_4_report: {
+    // type: "assignment",
+    // title: "Milestone 4: Report",
+    // link: SiteLinks.milestone_4_report_top.href,
+    // date: verifyCalendarDate("2027-03-10", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
+    // milestone_4_contribution_statement: {
+    // type: "assignment",
+    // title: "Milestone 4: Contribution Statement",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-03-12", "Fri"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
 
-    //
-    // Milestone 5
-    //
-    assignment_5_digital_mockup: {
-      type: "assignment",
-      title: "Assignment 5: Digital Mockup",
-      link: SiteLinks.assignment_5_digital_mockup_top.href,
-      date: verifyCalendarDate("2025-12-01", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688275",
-    },
-    assignment_5_poster_initial: {
-      type: "assignment",
-      title: "Assignment 5: Initial Poster",
-      link: SiteLinks.assignment_5_poster_top.href,
-      date: verifyCalendarDate("2025-12-01", "Mon"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688277",
-    },
-    assignment_5_poster_final: {
-      type: "assignment",
-      title: "Assignment 5: Final Poster",
-      link: SiteLinks.assignment_5_poster_top.href,
-      date: verifyCalendarDate("2025-12-03", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688276",
-    },
-    assignment_5_web_post_initial: {
-      type: "assignment",
-      title: "Assignment 5: Initial Web Post",
-      link: SiteLinks.assignment_5_web_post_top.href,
-      date: verifyCalendarDate("2025-12-03", "Wed"),
-      submission: "canvas",
-      submitCanvasTime: "3:00pm",
-    },
-    assignment_5_web_post_final: {
-      type: "assignment",
-      title: "Assignment 5: Final Web Post",
-      link: SiteLinks.assignment_5_web_post_top.href,
-      date: verifyCalendarDate("2025-12-05", "Fri"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-    },
-    milestone_5_contribution_statement: {
-      type: "assignment",
-      title: "Milestone 5: Contribution Statement",
-      link: SiteLinks.milestone_1_report_top.href,
-      date: verifyCalendarDate("2025-12-07", "Sun"),
-      submission: "canvas",
-      submitCanvasTime: "8:00pm",
-      submitCanvasLink:
-        "https://canvas.uw.edu/courses/1828371/assignments/10688289",
-    },
+    // //
+    // // Milestone 5
+    // //
+    // assignment_5_digital_mockup: {
+    // type: "assignment",
+    // title: "Assignment 5: Digital Mockup",
+    // link: SiteLinks.assignment_5_digital_mockup_top.href,
+    // date: verifyCalendarDate("2027-03-08", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_5_poster_initial: {
+    // type: "assignment",
+    // title: "Assignment 5: Initial Poster",
+    // link: SiteLinks.assignment_5_poster_top.href,
+    // date: verifyCalendarDate("2027-03-08", "Mon"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_5_poster_final: {
+    // type: "assignment",
+    // title: "Assignment 5: Final Poster",
+    // link: SiteLinks.assignment_5_poster_top.href,
+    // date: verifyCalendarDate("2027-03-10", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_5_web_post_initial: {
+    // type: "assignment",
+    // title: "Assignment 5: Initial Web Post",
+    // link: SiteLinks.assignment_5_web_post_top.href,
+    // date: verifyCalendarDate("2027-03-10", "Wed"),
+    // submission: "canvas",
+    // submitCanvasTime: "3:00pm",
+    // },
+    // assignment_5_web_post_final: {
+    // type: "assignment",
+    // title: "Assignment 5: Final Web Post",
+    // link: SiteLinks.assignment_5_web_post_top.href,
+    // date: verifyCalendarDate("2027-03-12", "Fri"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
+    // milestone_5_contribution_statement: {
+    // type: "assignment",
+    // title: "Milestone 5: Contribution Statement",
+    // link: SiteLinks.milestone_1_report_top.href,
+    // date: verifyCalendarDate("2027-03-12", "Fri"),
+    // submission: "canvas",
+    // submitCanvasTime: "8:00pm",
+    // },
   },
 };
