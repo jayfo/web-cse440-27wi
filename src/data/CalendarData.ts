@@ -32,15 +32,15 @@ const TIME_AND_LOCATION_POSTER_SESSION: TimeAndLocation = {
   location: "CSE Atrium",
 };
 
-const TIME_AND_LOCATION_OFFICE_HOUR_JESSE: TimeAndLocation = {
-  time: "3:00 to 4:00",
-  location: "CSE2 151",
-};
+// const TIME_AND_LOCATION_OFFICE_HOUR_KAT: TimeAndLocation = {
+//   time: "3:00 to 4:00",
+//   location: "CSE2 151",
+// };
 
-const TIME_AND_LOCATION_OFFICE_HOUR_TEANNA: TimeAndLocation = {
-  time: "12:00 to 1:00",
-  location: "CSE 5th Floor Breakout",
-};
+// const TIME_AND_LOCATION_OFFICE_HOUR_MIRIAM: TimeAndLocation = {
+//   time: "12:00 to 1:00",
+//   location: "CSE 5th Floor Breakout",
+// };
 
 export const calendarData: CourseCalendarData = {
   datesOfInstruction: {
@@ -251,12 +251,12 @@ export const calendarData: CourseCalendarData = {
     },
     {
       type: "away",
-      title: "Jesse Away",
+      title: "Kat Away",
       dates: [],
     },
     {
       type: "away",
-      title: "Teanna Away",
+      title: "Miriam Away",
       dates: [],
     },
   ],
@@ -264,8 +264,8 @@ export const calendarData: CourseCalendarData = {
   officeHours: [
     // {
     //   type: "officeHour",
-    //   title: "Office Hour: Jesse",
-    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_JESSE,
+    //   title: "Office Hour: Kat",
+    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_KAT,
     //   dates: [
     //     verifyCalendarDate("2027-01-13", "Wed"),
     //     verifyCalendarDate("2027-01-20", "Wed"),
@@ -280,8 +280,8 @@ export const calendarData: CourseCalendarData = {
     // },
     // {
     //   type: "officeHour",
-    //   title: "Office Hour: Teanna",
-    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_TEANNA,
+    //   title: "Office Hour: Miriam",
+    //   timeAndLocation: TIME_AND_LOCATION_OFFICE_HOUR_MIRIAM,
     //   dates: [
     //     verifyCalendarDate("2027-01-14", "Thu"),
     //     verifyCalendarDate("2027-01-21", "Thu"),
