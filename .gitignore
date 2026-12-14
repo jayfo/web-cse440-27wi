@@ -18,8 +18,9 @@
 /public/images/next-image-export-optimizer-hashes.json
 /public/**/images-optimized/
 
-# Temporary build file.
+# Temporary build files.
 next-env.d.ts
+tsconfig.tsbuildinfo
 
 # Test output.
 /playwright-report/
