@@ -5,14 +5,14 @@
 import * as React from "react";
 
 import RootLayout from "@/components/RootLayout";
+import { courseData } from "@/data/CourseData";
 import { appStoreInitialData } from "@/stores/AppStoreInitialData";
 
 import { LayoutSidebar } from "./layoutSidebar";
 
-// TODO: Pull course title from a configuration
 export const metadata = {
-  title: "CSE 440 - Introduction to HCI - Autumn 2025",
-  description: "CSE 440 - Introduction to HCI - Autumn 2025",
+  title: `CSE 440 - Introduction to HCI - ${courseData.quarterName}`,
+  description: `CSE 440 - Introduction to HCI - ${courseData.quarterName}`,
 };
 
 interface LayoutProps extends React.PropsWithChildren<{}> {}

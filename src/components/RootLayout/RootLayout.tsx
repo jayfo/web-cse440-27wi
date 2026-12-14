@@ -9,6 +9,7 @@ import * as React from "react";
 import AppStoreProvider from "@/components/AppStoreProvider";
 import { SiteLink } from "@/components/links/SiteLink";
 import ThemeRegistry from "@/components/ThemeRegistry";
+import { courseData } from "@/data/CourseData";
 import { SiteLinks } from "@/data/SiteLinks";
 import { AppStoreData } from "@/types/AppStore";
 import AppBar from "@mui/material/AppBar";
@@ -61,8 +62,7 @@ function InnerLayout({
           <Toolbar>
             <SiteLink linkKey={SiteLinks.homeTop}>
               <Typography id="rootLayout-title" component="div" noWrap>
-                {/* TODO: Pull course title from a configuration */}
-                CSE 440 - Introduction to HCI - Autumn 2025
+                CSE 440 - Introduction to HCI - {courseData.quarterName}
               </Typography>
             </SiteLink>
           </Toolbar>

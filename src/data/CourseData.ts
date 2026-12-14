@@ -8,6 +8,9 @@ export type CourseDataLinkKey = {
 };
 
 export const courseData = {
+  // Name of the quarter for this offering.
+  quarterName: "Winter 2027",
+
   // Link to course Canvas. No trailing slash.
   linkCanvas: {
     href: "https://canvas.uw.edu/courses/1828371",
