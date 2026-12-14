@@ -13,12 +13,12 @@ export const courseData = {
 
   // Link to course Canvas. No trailing slash.
   linkCanvas: {
-    href: "https://canvas.uw.edu/courses/1828371",
+    href: "https://canvas.uw.edu/courses/1943801",
   },
 
   // Link to Google Drive folder shared with students.
   linkDriveProjectFiles: {
-    href: "https://drive.google.com/drive/folders/1URdb2hFP-y03o-113CEaod0PzdFjhfpf?usp=sharing",
+    href: "https://drive.google.com/drive/folders/1wshREu8qyfXtovNRei6w2SLBocP4qord?usp=sharing",
   },
 
   // Links to Figma poster templates.
@@ -29,7 +29,7 @@ export const courseData = {
 
   // Link to course GitHub.
   linkGitHub: {
-    href: "https://github.com/uwcse440/web-cse440-25au",
+    href: "https://github.com/uwcse440/web-cse440-27wi",
   },
 
   // Link to university COVID-19 guidelines.
