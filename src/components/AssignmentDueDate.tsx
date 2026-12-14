@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { TBD } from "@/components/TBD";
 import { formatCalendarDate } from "@/utils/calendarDate";
 import { AssignmentCalendarItem } from "@/types/CalendarData";
 import { OuterComponent } from "@/types/OuterComponent";
@@ -8,7 +9,7 @@ import Box from "@mui/material/Box";
 export const ASSIGNMENT_DATE_FORMAT = "EEEE, MMMM d";
 
 interface AssignmentDueDateProps {
-  assignmentKey: AssignmentCalendarItem;
+  assignmentKey: AssignmentCalendarItem | undefined;
   outerComponent?: OuterComponent;
 }
 
@@ -22,6 +23,11 @@ export const AssignmentDueDate: React.FunctionComponent<
   // Default to no explicit outerComponent.
   outerComponent = undefined,
 }) => {
+  // Without an assignment, indicate the due date is TBD.
+  if (assignmentKey === undefined) {
+    return <TBD outerComponent={outerComponent}>TBD</TBD>;
+  }
+
   const resultComponent: React.ReactElement = (() => {
     return (
       <React.Fragment>

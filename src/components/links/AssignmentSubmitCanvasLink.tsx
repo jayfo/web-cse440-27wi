@@ -8,7 +8,7 @@ import { AssignmentCalendarItem } from "@/types/CalendarData";
 import { assertIsOuterComponent, OuterComponent } from "@/types/OuterComponent";
 
 interface AssignmentSubmitCanvasLinkProps extends React.PropsWithChildren<{}> {
-  assignmentKey: AssignmentCalendarItem;
+  assignmentKey: AssignmentCalendarItem | undefined;
   outerComponent?: OuterComponent;
 }
 
@@ -25,7 +25,11 @@ export const AssignmentSubmitCanvasLink: React.FunctionComponent<
     assertIsOuterComponent(outerComponent);
   }
 
-  assert(assignmentKey !== undefined);
+  // Without an assignment, indicate the link is TBD.
+  if (assignmentKey === undefined) {
+    return <TBD outerComponent={outerComponent}>Link TBD.</TBD>;
+  }
+
   assert("submission" in assignmentKey);
   assert(assignmentKey.submission === "canvas");
 
