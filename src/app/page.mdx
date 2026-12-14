@@ -9,6 +9,9 @@ import { courseData } from "@/data/CourseData";
 import { SiteLinks} from "@/data/SiteLinks";
 import { Paths } from "@/paths";
 
+import { TimeAndLocationLecture } from "./_components/TimeAndLocationLecture";
+import { TimeAndLocationSection } from "./_components/TimeAndLocationSection";
+
 import imgPhotoJames from "public/images/photo_james.jpg";
 import imgPhotoJesse from "public/images/photo_jesse.jpg";
 import imgPhotoTeanna from "public/images/photo_teanna.jpg";
@@ -96,18 +99,13 @@ Course activities are designed to support the following learning objectives:
 
 - Course Time & Location
 
-  Tuesdays & Thursdays, 10:00-11:20.
-  [CSE2](https://www.washington.edu/maps/#!/cse2)
-  Room [G10](https://www.washington.edu/classroom/CSE2+G10)
+  <TimeAndLocationLecture />
 
   The <SiteLink linkKey={SiteLinks.calendarTop} /> will provide any non-standard times, locations, or staffing.
 
 - Section Times & Location
 
-  - Section B: Fridays, 11:30-12:20 [MGH](https://uw.edu/maps/?mgh)
-    Room [058](https://www.washington.edu/classroom/MGH+058).
-  - Section D: Fridays, 1:30-2:20 [MGH](https://uw.edu/maps/?mgh)
-    Room [058](https://www.washington.edu/classroom/MGH+058).
+  <TimeAndLocationSection />
 
   The <SiteLink linkKey={SiteLinks.calendarTop} /> will provide any non-standard times, locations, or staffing.
 

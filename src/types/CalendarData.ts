@@ -50,20 +50,22 @@ export type BaseCalendarItemGuests =
 /**
  * One or more times and locations potentially associated with a calendar item.
  */
+export type TimeAndLocation = {
+  time: string;
+  location: string;
+};
+
+/**
+ * Times and locations of course sections, keyed by sectionId (e.g., "A", "B").
+ */
+export type TimeAndLocationSections = {
+  [sectionId: string]: TimeAndLocation;
+};
+
 export type BaseCalendarItemTimeAndLocations =
   | {}
-  | {
-      timeAndLocation: {
-        time: string;
-        location: string;
-      };
-    }
-  | {
-      timeAndLocations: {
-        time: string;
-        location: string;
-      }[];
-    };
+  | { timeAndLocation: TimeAndLocation }
+  | { timeAndLocationSections: TimeAndLocationSections };
 
 /**
  * Calendar item types.
@@ -136,6 +138,8 @@ export type CourseCalendarData = {
     start: CalendarDate;
     end: CalendarDate;
   };
+  timeAndLocationLecture: TimeAndLocation;
+  timeAndLocationSections: TimeAndLocationSections;
   holidays: HolidayCalendarItem[];
   lectures: LectureCalendarItem[];
   studios: StudioCalendarItem[];

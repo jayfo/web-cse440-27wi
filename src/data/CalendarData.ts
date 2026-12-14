@@ -1,27 +1,26 @@
 import { SiteLinks } from "@/data/SiteLinks";
-import { CourseCalendarData } from "@/types/CalendarData";
+import {
+  CourseCalendarData,
+  TimeAndLocation,
+  TimeAndLocationSections,
+} from "@/types/CalendarData";
 import { verifyCalendarDate } from "@/utils/calendarDate";
-
-type TimeAndLocation = {
-  time: string;
-  location: string;
-};
 
 const TIME_AND_LOCATION_LECTURE: TimeAndLocation = {
   time: "10:00 to 11:20",
   location: "CSE2 G10",
 };
 
-const TIME_AND_LOCATIONS_SECTION: TimeAndLocation[] = [
-  {
+const TIME_AND_LOCATION_SECTIONS: TimeAndLocationSections = {
+  A: {
     time: "11:30 - 12:20",
     location: "ECE 031",
   },
-  {
+  B: {
     time: "1:30 - 2:20",
     location: "MGH 242",
   },
-];
+};
 
 const TIME_AND_LOCATION_EXAM_QA: TimeAndLocation = {
   time: "4:00 to 5:00",
@@ -48,6 +47,9 @@ export const calendarData: CourseCalendarData = {
     start: verifyCalendarDate("2027-01-04", "Mon"),
     end: verifyCalendarDate("2027-03-19", "Fri"),
   },
+
+  timeAndLocationLecture: TIME_AND_LOCATION_LECTURE,
+  timeAndLocationSections: TIME_AND_LOCATION_SECTIONS,
 
   holidays: [
     {
@@ -169,7 +171,7 @@ export const calendarData: CourseCalendarData = {
         verifyCalendarDate("2025-11-21", "Fri"),
         // verifyCalendarDate("2025-12-05", "Fri"),
       ],
-      timeAndLocations: TIME_AND_LOCATIONS_SECTION,
+      timeAndLocationSections: TIME_AND_LOCATION_SECTIONS,
       title: "Studio",
     },
     {
@@ -212,7 +214,7 @@ export const calendarData: CourseCalendarData = {
       type: "studio",
       title: "Design Meetings",
       date: verifyCalendarDate("2025-10-31", "Fri"),
-      timeAndLocations: TIME_AND_LOCATIONS_SECTION,
+      timeAndLocationSections: TIME_AND_LOCATION_SECTIONS,
     },
   ],
 
