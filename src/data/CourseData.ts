@@ -17,7 +17,7 @@ export const courseData = {
   },
 
   // Link to Google Drive folder shared with students.
-  linkDriveProjectFiles: {
+  linkDrive: {
     href: "https://drive.google.com/drive/folders/1wshREu8qyfXtovNRei6w2SLBocP4qord?usp=sharing",
   },
 
