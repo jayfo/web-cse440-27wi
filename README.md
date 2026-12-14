@@ -1,6 +1,6 @@
-# web-cse440-25au
+# web-cse440-27wi
 
-Course website for the Autumn 2025 offering of CSE 440.
+Course website for the Winter 2027 offering of CSE 440.
 
 ## Installation of System Dependencies
 
