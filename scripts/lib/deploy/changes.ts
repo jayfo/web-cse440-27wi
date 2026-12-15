@@ -1,3 +1,5 @@
+import { count } from "./plural";
+
 // Maps from a path relative to the site's root to the SHA-256 of its contents.
 export type FileHashes = Map<string, string>;
 
@@ -62,7 +64,7 @@ export function formatChangeReport(
   maxListed = 200,
 ): string[] {
   return [
-    `Upload would add ${added.length} files, overwrite ${changed.length} with new contents, and rewrite ${unchanged} that are identical.`,
+    `Upload would add ${count(added.length, "file")}, overwrite ${changed.length} with new contents, and rewrite ${unchanged} that ${unchanged === 1 ? "is" : "are"} identical.`,
     ...listLines("New files", added, maxListed),
     ...listLines("Overwritten with new contents", changed, maxListed),
   ];

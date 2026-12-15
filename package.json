@@ -73,6 +73,7 @@
   },
   "@comment scripts": [
     "clean - Clean caches and temporary files.",
+    "deploy - Build and upload 'dist' to the server, see 'yarn deploy --help'.",
     "dev - Dynamically serve for development with hot updating.",
     "export - Export a full build to 'dist'.",
     "format - Apply code formatting.",

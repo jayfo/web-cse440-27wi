@@ -61,6 +61,18 @@ describe("classifyServerPaths", () => {
     expect(result.keptCount).toBe(3);
   });
 
+  it("keeps a directory that holds a kept path, and deletes its other contents", () => {
+    const result = classifyServerPaths(
+      "d\told\nf\told/other.html\nf\told/keep.txt\nd\told/sub\nd\told/sub/deep\nf\told/sub/deep/me.txt\n",
+      new Set(),
+      new Set(),
+      ["old/sub/deep/me.txt", "old/keep.txt"],
+    );
+    expect(result.staleFiles).toEqual(["old/other.html"]);
+    // "old", "old/sub", and "old/sub/deep" all lead to something kept.
+    expect(result.staleDirectories).toEqual([]);
+  });
+
   it("finds nothing when the server matches dist", () => {
     const result = classifyServerPaths(
       "f\tindex.html\nd\t_next\nf\t_next/a.js\n",
@@ -88,9 +100,7 @@ describe("uploadQuestion", () => {
         staleDirectories: ["d"],
         keptCount: 0,
       }),
-    ).toBe(
-      "Upload to me@host and delete the 2 stale files and 1 directories listed above?",
-    );
+    ).toBe("Upload to me@host and delete 2 stale files and 1 stale directory?");
   });
 
   it("counts directories alone as something to delete", () => {
@@ -125,7 +135,7 @@ describe("formatStaleReport", () => {
         keptCount: 0,
       }),
     ).toEqual([
-      "On the server but not in dist: 1 files, 1 directories",
+      "On the server but not in dist: 1 file, 1 directory",
       "  a.html",
       "  old/",
     ]);

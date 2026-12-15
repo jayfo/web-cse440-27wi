@@ -37,9 +37,13 @@ export function parseConfig(text: string, source: string): DeployConfig {
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new DeployError("port must be a whole number from 1 to 65535.");
   }
-  if (!remotePath.startsWith("/") || !SAFE_REMOTE_PATH.test(remotePath)) {
+  if (
+    !remotePath.startsWith("/") ||
+    !SAFE_REMOTE_PATH.test(remotePath) ||
+    remotePath.split("/").includes("..")
+  ) {
     throw new DeployError(
-      "remotePath must be an absolute path of letters, digits, and _ - . / only.",
+      'remotePath must be an absolute path of letters, digits, and _ - . / only, without "..".',
     );
   }
   if (

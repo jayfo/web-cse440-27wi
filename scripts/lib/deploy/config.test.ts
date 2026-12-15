@@ -59,6 +59,7 @@ describe("parseConfig", () => {
     expect(() => parse({ remotePath: "/a b/27wi" })).toThrow(DeployError);
     expect(() => parse({ remotePath: "/a;rm -rf/27wi" })).toThrow(DeployError);
     expect(() => parse({ remotePath: "/a/$(x)/27wi" })).toThrow(DeployError);
+    expect(() => parse({ remotePath: "/a/../27wi" })).toThrow(DeployError);
   });
 
   it("rejects keep entries that are absolute, empty, or climb out", () => {
