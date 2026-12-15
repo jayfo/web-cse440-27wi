@@ -5,6 +5,7 @@
   "scripts": {
     "clean": "node scripts/clean.ts",
     "data:samples": "tsx scripts/data/samples.ts",
+    "deploy": "tsx scripts/deploy.ts",
     "dev": "next dev",
     "export": "next build && next-image-export-optimizer",
     "format": "prettier . --write",

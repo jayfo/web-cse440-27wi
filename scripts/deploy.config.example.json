@@ -1,0 +1,6 @@
+{
+  "user": "your-csenetid",
+  "host": "server.example.edu",
+  "remotePath": "/cse/web/courses/cse440/27wi",
+  "keep": ["csenetid/", "uwnetid/"]
+}

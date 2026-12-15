@@ -26,5 +26,8 @@ tsconfig.tsbuildinfo
 /playwright-report/
 /test-results/
 
+# Server details for deploying.
+/scripts/deploy.config.json
+
 # Materials that are not part of the website.
 /materials/
