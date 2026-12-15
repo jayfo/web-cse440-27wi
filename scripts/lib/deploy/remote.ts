@@ -58,19 +58,31 @@ function presentedHostKey(config: DeployConfig): Promise<string> {
   });
 }
 
+function hostKeyMismatch(
+  config: DeployConfig,
+  fingerprint: string,
+): DeployError {
+  return new DeployError(
+    `The host key of ${config.host} is ${fingerprint}, which does not match hostKey in the config.`,
+  );
+}
+
 // Connect once, asking for the password once. The server's key must match
 // config.hostKey, so a different server (or one in the middle) is refused.
-// Without a hostKey, show the server's fingerprint and stop, before any login.
+// The key is checked first, by a connection that sends no login, so the
+// password is only asked for once the server is known to be the right one.
+// Without a hostKey, show the server's fingerprint and stop.
 export async function connect(
   config: DeployConfig,
   ask: Ask,
 ): Promise<RemoteSession> {
+  const presented = await presentedHostKey(config);
   if (config.hostKey === undefined) {
-    const fingerprint = await presentedHostKey(config);
     throw new DeployError(
-      `hostKey is not set in the config. ${config.host} presented ${fingerprint}. Confirm that with the server's administrators, then add "hostKey": "${fingerprint}" to the config.`,
+      `hostKey is not set in the config. ${config.host} presented ${presented}. Confirm that with the server's administrators, then add "hostKey": "${presented}" to the config.`,
     );
   }
+  if (presented !== config.hostKey) throw hostKeyMismatch(config, presented);
 
   const password = await ask(`Password for ${userAtHost(config)}`, true);
 
@@ -115,6 +127,8 @@ export async function connect(
       readyTimeout: 30000,
       // The build runs while this connection is open.
       keepaliveInterval: 15000,
+      // Checked again here, because this is a second connection and the
+      // login must never go to a server whose key has changed in between.
       hostVerifier: (key: Buffer) => {
         const fingerprint = hostKeyFingerprint(key);
         if (fingerprint === config.hostKey) return true;
@@ -124,11 +138,7 @@ export async function connect(
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    if (rejectedFingerprint) {
-      throw new DeployError(
-        `The host key of ${config.host} is ${rejectedFingerprint}, which does not match hostKey in the config.`,
-      );
-    }
+    if (rejectedFingerprint) throw hostKeyMismatch(config, rejectedFingerprint);
     if (/authentication methods failed/i.test(message)) {
       throw new DeployError(
         `Login to ${userAtHost(config)} failed. Check the user name and password.`,

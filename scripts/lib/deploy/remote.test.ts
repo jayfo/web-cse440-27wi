@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 
-import { AddressInfo } from "node:net";
+import { AddressInfo, createServer } from "node:net";
 
 import { Server, utils } from "ssh2";
 
@@ -151,13 +151,32 @@ describe("connect", () => {
     await expect(attempt).rejects.toThrow(/Lost the connection/);
   });
 
-  it("refuses a server whose host key does not match, and shows its key", async () => {
-    const other = `SHA256:${"A".repeat(43)}`;
-    const attempt = connect(config({ hostKey: other }), async () => "secret");
+  it("refuses a server whose host key does not match, shows its key, and never asks for the password", async () => {
+    const ask = jest.fn().mockResolvedValue("secret");
+    passwordsSeen.splice(0);
+    const attempt = connect(
+      config({ hostKey: `SHA256:${"A".repeat(43)}` }),
+      ask,
+    );
     await expect(attempt).rejects.toThrow(DeployError);
-    await expect(
-      connect(config({ hostKey: other }), async () => "secret"),
-    ).rejects.toThrow(realFingerprint);
+    await expect(attempt).rejects.toThrow(realFingerprint);
+    expect(ask).not.toHaveBeenCalled();
+    expect(passwordsSeen).toEqual([]);
+  });
+
+  it("does not ask for the password when the server cannot be reached", async () => {
+    // A port that nothing is listening on: bind one, then release it.
+    const unused = await new Promise<number>((resolve) => {
+      const probe = createServer().listen(0, "127.0.0.1", () => {
+        const { port: freePort } = probe.address() as AddressInfo;
+        probe.close(() => resolve(freePort));
+      });
+    });
+    const ask = jest.fn().mockResolvedValue("secret");
+    await expect(connect(config({ port: unused }), ask)).rejects.toThrow(
+      /Could not connect to 127\.0\.0\.1/,
+    );
+    expect(ask).not.toHaveBeenCalled();
   });
 
   it("without a host key, shows the server's key and stops before asking for a password", async () => {
@@ -168,17 +187,6 @@ describe("connect", () => {
       `"hostKey": "${realFingerprint}"`,
     );
     expect(ask).not.toHaveBeenCalled();
-  });
-
-  it("does not send the password to a server that fails the host key check", async () => {
-    passwordsSeen.splice(0);
-    await expect(
-      connect(
-        config({ hostKey: `SHA256:${"A".repeat(43)}` }),
-        async () => "secret",
-      ),
-    ).rejects.toThrow(DeployError);
-    expect(passwordsSeen).toEqual([]);
   });
 
   it("reports a wrong password as a failed login", async () => {
