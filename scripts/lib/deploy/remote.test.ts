@@ -34,10 +34,13 @@ let server: Server;
 let port: number;
 // Every password the server was offered, to check one is never sent early.
 const passwordsSeen: string[] = [];
+// Every login method tried, to check a wrong password is not sent twice.
+const methodsSeen: string[] = [];
 
 beforeAll(async () => {
   server = new Server({ hostKeys: [hostKeyPair.private] }, (client) => {
     client.on("authentication", (context) => {
+      methodsSeen.push(context.method);
       if (context.method === "password") passwordsSeen.push(context.password);
       if (
         context.method === "password" &&
@@ -46,7 +49,9 @@ beforeAll(async () => {
       ) {
         context.accept();
       } else {
-        context.reject(["password"]);
+        // Offers keyboard-interactive too, which a wrong password must not
+        // be followed by.
+        context.reject(["password", "keyboard-interactive"]);
       }
     });
     client.on("ready", () => {
@@ -189,9 +194,16 @@ describe("connect", () => {
     expect(ask).not.toHaveBeenCalled();
   });
 
-  it("reports a wrong password as a failed login", async () => {
+  it("reports a wrong password as a failed login, sent only once", async () => {
+    methodsSeen.splice(0);
+    passwordsSeen.splice(0);
     await expect(connect(config(), async () => "wrong")).rejects.toThrow(
       /Login to me@127\.0\.0\.1 failed/,
     );
+    // The password went by one method, not also by keyboard-interactive.
+    expect(passwordsSeen).toEqual(["wrong"]);
+    expect(methodsSeen.filter((method) => method !== "none")).toEqual([
+      "password",
+    ]);
   });
 });

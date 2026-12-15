@@ -1,6 +1,7 @@
-import { Client, ClientChannel } from "ssh2";
+import { AuthenticationType, Client, ClientChannel } from "ssh2";
 import SftpClient from "ssh2-sftp-client";
 
+import { nextLoginMethod } from "./auth";
 import { FileHashes, parseHashes } from "./changes";
 import { DeployConfig } from "./config";
 import { DeployError } from "./DeployError";
@@ -97,6 +98,7 @@ export async function connect(
   // ssh2-sftp-client keeps its ssh2 client here but does not declare it.
   const client = (sftp as unknown as { client: Client }).client;
   let rejectedFingerprint: string | undefined;
+  const tried: string[] = [];
 
   // Some servers ask for the password this way, and may ask for more,
   // such as a one-time code, which the user is asked for.
@@ -124,6 +126,16 @@ export async function connect(
       username: config.user,
       password,
       tryKeyboard: true,
+      // Without this the library sends the password by every method it
+      // knows, which is a second failed login for each wrong password.
+      authHandler: (
+        offered: AuthenticationType[] | null,
+        partialSuccess: boolean | null,
+      ) => {
+        const method = nextLoginMethod(offered, partialSuccess, tried);
+        if (method) tried.push(method);
+        return method;
+      },
       readyTimeout: 30000,
       // The build runs while this connection is open.
       keepaliveInterval: 15000,
