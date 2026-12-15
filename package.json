@@ -68,6 +68,9 @@
     "typescript": "5.5.x",
     "webpack": "5.93.x"
   },
+  "engines": {
+    "node": ">=20.12"
+  },
   "@comment scripts": [
     "clean - Clean caches and temporary files.",
     "dev - Dynamically serve for development with hot updating.",
