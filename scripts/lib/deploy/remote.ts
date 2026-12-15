@@ -1,4 +1,4 @@
-import { Client } from "ssh2";
+import { Client, ClientChannel } from "ssh2";
 import SftpClient from "ssh2-sftp-client";
 
 import { FileHashes, parseHashes } from "./changes";
@@ -162,35 +162,75 @@ export async function upload(
   }
 }
 
+// Long enough to hash a large site over a slow link, short enough that a
+// server that stops answering does not leave the deploy waiting forever.
+const COMMAND_TIMEOUT_MS = 5 * 60 * 1000;
+
 // Run a fixed command on the server. Paths go over stdin, never into the command.
+// Problems, including a connection that has dropped, are DeployErrors.
 export function runRemote(
   session: RemoteSession,
   command: string,
   input?: string,
+  timeoutMs: number = COMMAND_TIMEOUT_MS,
 ): Promise<ExecResult> {
   return new Promise((resolve, reject) => {
-    session.client.exec(command, (error, stream) => {
-      if (error) {
+    let channel: ClientChannel | undefined;
+    let settled = false;
+    const finish = (settle: () => void): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      settle();
+    };
+    const timer = setTimeout(() => {
+      finish(() => {
+        channel?.close();
         reject(
           new DeployError(
-            `Could not run a command on the server: ${error.message}`,
+            `The server did not finish a command within ${Math.round(timeoutMs / 1000)} seconds.`,
           ),
         );
-        return;
-      }
-      const out: Buffer[] = [];
-      const err: Buffer[] = [];
-      stream.on("data", (chunk: Buffer) => out.push(chunk));
-      stream.stderr.on("data", (chunk: Buffer) => err.push(chunk));
-      stream.on("close", (code: number | null) =>
-        resolve({
-          code,
-          stdout: Buffer.concat(out).toString("utf8"),
-          stderr: Buffer.concat(err).toString("utf8"),
-        }),
+      });
+    }, timeoutMs);
+
+    try {
+      session.client.exec(command, (error, stream) => {
+        if (error) {
+          finish(() =>
+            reject(
+              new DeployError(
+                `Could not run a command on the server: ${error.message}`,
+              ),
+            ),
+          );
+          return;
+        }
+        channel = stream;
+        const out: Buffer[] = [];
+        const err: Buffer[] = [];
+        stream.on("data", (chunk: Buffer) => out.push(chunk));
+        stream.stderr.on("data", (chunk: Buffer) => err.push(chunk));
+        stream.on("close", (code: number | null) =>
+          finish(() =>
+            resolve({
+              code,
+              stdout: Buffer.concat(out).toString("utf8"),
+              stderr: Buffer.concat(err).toString("utf8"),
+            }),
+          ),
+        );
+        stream.end(input);
+      });
+    } catch (error) {
+      // ssh2 throws, not calls back, when the connection is already closed.
+      const message = error instanceof Error ? error.message : String(error);
+      finish(() =>
+        reject(
+          new DeployError(`Lost the connection to the server: ${message}`),
+        ),
       );
-      stream.end(input);
-    });
+    }
   });
 }
 

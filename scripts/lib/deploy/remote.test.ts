@@ -57,6 +57,8 @@ beforeAll(async () => {
         });
         session.on("exec", (acceptExec, _reject, info) => {
           const stream = acceptExec();
+          // A command that never finishes, to test the timeout.
+          if (info.command === "hang") return;
           let input = "";
           stream.on("data", (chunk: Buffer) => (input += chunk.toString()));
           stream.on("end", () => {
@@ -132,6 +134,21 @@ describe("connect", () => {
       stdout: "ran: find /srv/27wi\na\nb\n",
       stderr: "a warning\n",
     });
+  });
+
+  it("gives up on a command the server never finishes", async () => {
+    session = await connect(config(), async () => "secret");
+    await expect(runRemote(session, "hang", undefined, 100)).rejects.toThrow(
+      /did not finish a command/,
+    );
+  });
+
+  it("reports a connection that has dropped, not a raw error", async () => {
+    session = await connect(config(), async () => "secret");
+    await disconnect(session);
+    const attempt = runRemote(session, "find /srv/27wi");
+    await expect(attempt).rejects.toThrow(DeployError);
+    await expect(attempt).rejects.toThrow(/Lost the connection/);
   });
 
   it("refuses a server whose host key does not match, and shows its key", async () => {
