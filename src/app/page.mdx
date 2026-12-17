@@ -1,0 +1,336 @@
+﻿import { Box } from '@mui/material';
+import Image from "next-image-export-optimizer";
+
+import { TBD } from "@/components/TBD";
+import { UnderDevelopment } from "@/components/UnderDevelopment";
+import { CourseDataLink } from "@/components/links/CourseDataLink";
+import { SiteLink } from "@/components/links/SiteLink";
+import { default as AssignmentsOverview } from "@/contentcomponents/AssignmentsOverview.mdx";
+import { courseData } from "@/data/CourseData";
+import { SiteLinks} from "@/data/SiteLinks";
+import { Paths } from "@/paths";
+
+import { TimeAndLocationLecture } from "./_components/TimeAndLocationLecture";
+import { TimeAndLocationSection } from "./_components/TimeAndLocationSection";
+
+import imgPhotoJames from "public/images/photo_james.jpg";
+import imgPhotoPlaceholder from "public/images/photo_placeholder.png";
+
+# Course Overview
+
+<UnderDevelopment display={true} />
+
+## Course Description
+
+This course provides an introduction to human-computer interaction and the design process.
+Students will learn methods and skills for designing and prototyping interactive systems.
+The course covers a design process from the initial formulation of a design problem to creation of digital prototypes.
+Importantly, the course does not emphasize development but instead fully focuses on design.
+
+The course structure is a mix of lectures, hands-on activities, and design critiques with course staff and peers.
+The course is overwhelmingly organized around a group project, in which students:
+
+- Ideate and Propose Design Problems
+- Study Existing Practices and Challenges
+- Explore Potential Design Opportunities and Tradeoffs
+- Evaluate and Iterate Upon a Design
+- Communicate a Problem and Resulting Design
+
+## Learning Objectives
+
+Course activities are designed to support the following learning objectives:
+
+- Process-Focused Perspective on Design
+- Design Research Methods and Skills
+- Task-Focused Scenario Development
+- Rapid Prototyping and Iteration
+- Critical Perspective on Design Solutions
+
+## Course Staff
+
+<Box display="flex" flexDirection="row" alignItems="flex-start">
+  <Box marginTop={-2} marginBottom={-2} marginRight={2}>
+    <p>James Fogarty</p>
+    <p>he/him</p>
+    <p>
+      {/* alt="", Treat as decorative, because name is read above */}
+      <Image src={imgPhotoJames}
+             basePath={Paths.basePath}
+             height="150"
+             alt=""
+      />
+    </p>
+  </Box>
+  <Box marginTop={-2} marginBottom={-2} marginRight={2}>
+    <p><TBD>TBD</TBD></p>
+    <p><TBD>TBD</TBD></p>
+    <p>
+      {/* alt="", Treat as decorative, because name is read above */}
+      <Image src={imgPhotoPlaceholder}
+             basePath={Paths.basePath}
+             height="150"
+             alt=""
+      />
+    </p>
+  </Box>
+  <Box marginTop={-2} marginBottom={-2} marginRight={2}>
+    <p><TBD>TBD</TBD></p>
+    <p><TBD>TBD</TBD></p>
+    <p>
+      {/* alt="", Treat as decorative, because name is read above */}
+      <Image src={imgPhotoPlaceholder}
+             basePath={Paths.basePath}
+             height="150"
+             alt=""
+      />
+    </p>
+  </Box>
+</Box>
+
+## Course Coordination
+
+- Contact
+
+  Email course staff at &lt;[cse440-staff@cs.washington.edu](mailto:cse440-staff@cs.washington.edu)&gt;.
+
+  Please do not email individual course staff.
+  Contacting course staff using the email list promotes both staff coordination and a more prompt response.
+
+- Course Time & Location
+
+  <TimeAndLocationLecture />
+
+  The <SiteLink linkKey={SiteLinks.calendarTop} /> will provide any non-standard times, locations, or staffing.
+
+- Section Times & Location
+
+  <TimeAndLocationSection />
+
+  The <SiteLink linkKey={SiteLinks.calendarTop} /> will provide any non-standard times, locations, or staffing.
+
+- Office Hours
+
+  - James, by appointment.
+  - <TBD>TBD</TBD>
+  - <TBD>TBD</TBD>
+
+  Accessing scheduled office hours requires email one hour beforehand.
+  If nobody has emailed regarding an office hour, course staff may not be available.
+  Hours are scheduled most weeks, but check the <SiteLink linkKey={SiteLinks.calendarTop} />.
+  Other meetings are by appointment.
+
+- Canvas
+
+  <CourseDataLink linkKey={courseData.linkCanvas} outerComponent="p" />
+
+Course information and material will primarily be provided on this website.
+
+Canvas will be used for submissions and for necessary limitation of access to course materials.
+
+## Assignments
+
+<AssignmentsOverview />
+
+## Grading
+
+Strive to do good work because you care about your own opportunities to learn,
+including the opportunities this course provides working with a group in an intensive project.
+
+Design is an inherently subjective practice, and so grading in this course is necessarily subjective.
+The stated project requirements are often the minimum,
+intended to leave room for groups to earn strong grades through strong work.
+
+### Project Milestones, Assignments, and Reports
+
+The project is composed of five milestones.
+Each milestone includes contributing assignments and culminates in a milestone report or other final deliverables.
+
+#### Assignments
+
+Contributing assignments will be graded for meeting expectations across key components of the assignment.
+Because the course is designed around feedback and improvement,
+assignment grades indicate you have invested sufficient effort and insight at the time of the submission.
+
+Completion grading will be on a 2 point scale, roughly corresponding to:
+
+- 2: Meets or exceeds completion expectations.
+- 1: Problematic or incomplete relative to at least one expectation.
+- 0: Severely problematic or incomplete relative to expectations.
+
+Quality ratings will then provide lightweight feedback on those key components.
+Quality ratings do not directly impact grading of assignments or milestone reports,
+but suggest where staff feel you should invest effort to revise your materials
+as you continue in your design and assemble your materials for the milestone report.
+
+Assignment quality ratings are on a scale from ⭐ to ⭐⭐⭐⭐ and can roughly be interpreted as follows:
+
+- ⭐⭐⭐⭐: High Quality
+
+  Such work is very strong. This is above what is inherently expected and will not be a common rating,
+  but allows course staff to indicate appreciation of very strong work.
+
+- ⭐⭐⭐: Meets Expectations
+
+  Such work is good, but may still leave room for improvement.
+
+- ⭐⭐: Could Improve
+
+  Such work could benefit from substantial development and revision.
+
+- ⭐: Insufficient
+
+  Such work does not accomplish the intended goal and will need much more work.
+  If you do not already know why an assignment receives this rating, we encourage you to reach out to the course staff.
+
+#### Milestone Reports and Final Deliverables
+
+The bulk of project grading is then associated with milestone reports and final deliverables,
+which are evaluated more directly on their quality.
+Each milestone report will be predominantly composed of material you prepared in that milestone's assignments,
+with additional expectation of revision and refinement of previously-submitted content
+together with reflection on your design process.
+
+Each milestone report will provide a point breakdown conveying how it will be graded.
+
+### Overall Course Grade
+
+<UnderDevelopment display={true} />
+
+<TBD outerComponent="div">
+An overall course grade will be computed as follows:
+
+- __65%__: Group Project
+  - __5%__: <SiteLink linkKey={SiteLinks.milestone_1_top} outerComponent="span" />: Project Proposal & Ideation
+    - Assignment Completion (2%)
+      - 1.1: Individual Brainstorm
+      - 1.2: Group Proposals
+      - 1.3: Finalized Proposal
+      - 1.4: Design Ideation
+      - Individual Submission of Contribution Statement
+    - Milestone 1 Report (3%)
+  - __15%__: <SiteLink linkKey={SiteLinks.milestone_2_top} outerComponent="span" />: Design Research
+    - Assignment Completion (9%)
+      - 2.1: Design Research Plan
+      - 2.2: Design Research Check-in
+      - Individual Submission of Contribution Statement
+    - Milestone 2 Report (6%)
+  - __15%__: <SiteLink linkKey={SiteLinks.milestone_3_top} outerComponent="span" />: Getting the Right Design
+    - Assignment Completion (9%)
+      - 3.1: Task Review
+      - 3.2: Design Review
+      - 3.3: Design Meetings
+      - 3.4: Design Scenarios and Storyboards
+      - Individual Submission of Contribution Statement
+    - Milestone 3 Report (6%)
+  - __15%__: <SiteLink linkKey={SiteLinks.milestone_4_top} outerComponent="span" />: Getting the Design Right
+    - Assignment Completion (9%)
+      - 4.1: Paper Prototype
+      - 4.2: Heuristic Evaluation
+      - 4.3: Usability Testing
+      - Individual Submission of Contribution Statement
+    - Milestone 4 Report (6%)
+  - __15%__: <SiteLink linkKey={SiteLinks.milestone_5_top} outerComponent="span" />: Communicating the Design
+    - Assignment Completion (5%)
+      - Digital Mockup
+      - Initial Poster
+      - Initial Web Post
+      - Individual Submission of Contribution Statement
+    - Final Poster (5%)
+    - Final Web Post (5%)
+- __10%__: Participation
+- __25%__: Exam
+</TBD>
+
+### Late Policy
+
+We generally expect all assignments will be submitted according to deadlines in the assignment description and Canvas.
+This is a fast-paced course, with many elements of the project depending on prior elements.
+The course staff's ability to give feedback also relies on timely submissions
+(e.g., course staff will often review submissions soon after they are submitted to be ready for course activities).
+
+If your group feels your work would strongly benefit from an extension,
+or if there is an emergency impacting your ability to submit an assignment,
+contact the course staff before the submission deadline.
+
+We will do our best to be flexible and work with you so that your group stays on track.
+Extensions of a few hours can often be facilitated.
+Except in extreme circumstances, we will typically not be able to give an extension of more than 1 day.
+
+### Regrade Policy
+
+Any request for grade clarification or a re-grade must be submitted via the course staff email list.
+Requests will only be considered within 7 days of the release of a grade.
+
+Upon calculation of final grades, we will explicitly check for any particularly unfortunate effects of rounding
+(e.g., adjusting a pre-rounding final grade of 3.649 to instead give a 3.7).
+This is intended to provide peace of mind that final grades were not defined by any minor point deduction.
+
+### Group Project Contribution
+
+Each project milestone includes individual submission of a 
+<SiteLink linkKey={SiteLinks.assignmentsContributionStatements} outerComponent="span">Contribution Statement</SiteLink>
+for that Milestone.
+Staff will also obtain confidential mid-quarter and final project group feedback regarding contribution and dynamics.
+All members of each group are expected to contribute appropriately.
+In cases where group project contribution is problematic, 
+individual grading of group project contributions may be adjusted in course grade calculations.
+
+## Expectation of In-Person Participation
+
+In-person participation is expected for both lecture and section.
+The course heavily emphasizes a group project and participation in associated in-class activities.
+Full engagement with and contribution in other group project activities is also expected to require in-person participation.
+In-person participation is therefore a required component of the course.
+In-person participation and contribution will be included in participation grading,
+and it may also impact contribution and therefore grading of other course activities.
+
+### Absence-Related Communication
+
+If you will be absent for any reason, contact the course staff before class by email to the course staff list.
+We will track absence-related communication as part of the expectation of in-person participation,
+including any context you want to share about the need for an absence.
+We will do our best to be accommodating amidst requirements and expectations of the course.
+
+### In-Person Safety and COVID-19
+
+Our goal is for this course to provide an opportunity for learning without undermining safety,
+and we all share responsibility for preserving safety of this learning environment.
+
+Please review and adhere to COVID-19 related guidance, including:
+
+<CourseDataLink linkKey={courseData.linkUniversityCovidGuidelines}/>
+
+### Remote Participation, Zoom, and Recordings
+
+There may be reasons you cannot or should not participate in-person, including COVID-19 exposure or symptoms.
+In these circumstances, contact the course staff before class by email to the course staff list for permission to attend remotely.
+If you are unsure whether you should attend,
+please reach out and know that we will do our best to be accommodating.
+Our goal is to encourage and support you in decisions that preserve everybody's safety.
+
+Students with permission may attend via the Zoom link provided in <CourseDataLink linkKey={courseData.linkCanvas}>Canvas</CourseDataLink>.
+When class splits into group project activities,
+the Zoom meeting will end and remote students should join their group
+via a video call with a member of their group.
+
+We will also use the in-room Panopto system to record lecture components of the course.
+This can support review of material, but is not a substitute for in-person activities.
+
+## Accommodations and University Policies
+
+Additional university policies apply
+(e.g., regarding Academic Integrity, Conduct, Disability Resources, Face Coverings, Religious Accommodations):
+
+<CourseDataLink linkKey={courseData.linkUniversitySyllabusGuidelines} outerComponent="p"/>
+
+Please do not hesitate to contact the course staff regarding these or any other accommodations.
+We are happy that you are here and want to support your engagement in this learning environment.
+
+## Course Website
+
+This course website lives on GitHub:
+
+<CourseDataLink linkKey={courseData.linkGitHub} outerComponent="p"/>
+
+You can submit pull requests to update the website,
+and you will publish elements of your project to the website via pull request.

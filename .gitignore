@@ -1,0 +1,33 @@
+# IDE configurations.
+/.idea/
+/.vscode/
+
+# OS files
+**/.DS_Store
+
+# Node dependencies.
+/node_modules/
+
+# Build cache.
+/.next/
+
+# Build output.
+/dist/
+
+# Optimized images.
+/public/images/next-image-export-optimizer-hashes.json
+/public/**/images-optimized/
+
+# Temporary build files.
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Test output.
+/playwright-report/
+/test-results/
+
+# Server details for deploying.
+/scripts/deploy.config.json
+
+# Materials that are not part of the website.
+/materials/
