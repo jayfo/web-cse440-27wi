@@ -64,7 +64,12 @@ async function deploy(): Promise<void> {
     }
 
     // Preview, with read-only commands on the server. A dry run stops here.
-    const stale = await previewServer(session, config, DIST_PATH, prune);
+    const { toUpload, stale } = await previewServer(
+      session,
+      config,
+      DIST_PATH,
+      prune,
+    );
 
     // Upload.
     console.log(`\nUpload: dist to ${userAtHost(config)}:${config.remotePath}`);
@@ -81,7 +86,7 @@ async function deploy(): Promise<void> {
     if (!(await confirm(uploadQuestion(userAtHost(config), stale)))) {
       throw new DeployError("Not confirmed.");
     }
-    await upload(session, DIST_PATH, config);
+    await upload(session, DIST_PATH, config, toUpload);
     console.log("\nDeployed.");
 
     if (stale) await pruneServer(session, config, slug, stale);

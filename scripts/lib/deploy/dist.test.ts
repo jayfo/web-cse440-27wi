@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { hashDist, listDist } from "./dist";
+import { hashDist, listDist, uploadFilter } from "./dist";
 
 describe("dist", () => {
   let dist: string;
@@ -28,6 +28,13 @@ describe("dist", () => {
       "index.html",
     ]);
     expect(Array.from(directories).sort()).toEqual(["_next", "_next/static"]);
+  });
+
+  it("filters an upload to the chosen files, and always keeps directories", () => {
+    const keep = uploadFilter(dist, new Set(["_next/static/a.js"]));
+    expect(keep(path.join(dist, "_next", "static", "a.js"), false)).toBe(true);
+    expect(keep(path.join(dist, "index.html"), false)).toBe(false);
+    expect(keep(path.join(dist, "_next", "static"), true)).toBe(true);
   });
 
   it("hashes each file with SHA-256", () => {

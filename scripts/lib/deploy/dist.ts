@@ -23,6 +23,17 @@ export function listDist(distPath: string): DistPaths {
   return { files, directories };
 }
 
+// For uploadDir: send every directory (so each exists on the server) but only
+// the files in paths, which are relative to distPath and "/"-separated.
+export function uploadFilter(
+  distPath: string,
+  paths: Set<string>,
+): (localPath: string, isDirectory: boolean) => boolean {
+  return (localPath, isDirectory) =>
+    isDirectory ||
+    paths.has(path.relative(distPath, localPath).split(path.sep).join("/"));
+}
+
 // The SHA-256 of every file under distPath, by relative path.
 export function hashDist(distPath: string): FileHashes {
   const hashes: FileHashes = new Map();

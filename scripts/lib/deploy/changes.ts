@@ -3,6 +3,11 @@ import { count } from "./plural";
 // Maps from a path relative to the site's root to the SHA-256 of its contents.
 export type FileHashes = Map<string, string>;
 
+// The files that must be sent: new ones, and ones whose contents differ.
+export function filesToUpload({ added, changed }: FileChanges): Set<string> {
+  return new Set(added.concat(changed));
+}
+
 export type FileChanges = {
   added: string[];
   changed: string[];
@@ -24,8 +29,8 @@ export function parseHashes(output: string, remotePath: string): FileHashes {
 }
 
 // What uploading local would do to remote: files the server lacks are added,
-// files with different contents are overwritten, the rest are rewritten
-// with identical contents.
+// files with different contents are overwritten, the rest are identical
+// and are not sent.
 export function compareFiles(
   local: FileHashes,
   remote: FileHashes,
@@ -64,7 +69,7 @@ export function formatChangeReport(
   maxListed = 200,
 ): string[] {
   return [
-    `Upload would add ${count(added.length, "file")}, overwrite ${changed.length} with new contents, and rewrite ${unchanged} that ${unchanged === 1 ? "is" : "are"} identical.`,
+    `Upload would add ${count(added.length, "file")}, overwrite ${changed.length} with new contents, and skip ${unchanged} that ${unchanged === 1 ? "is" : "are"} identical.`,
     ...listLines("New files", added, maxListed),
     ...listLines("Overwritten with new contents", changed, maxListed),
   ];

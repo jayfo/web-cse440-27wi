@@ -5,6 +5,7 @@ import { nextLoginMethod } from "./auth";
 import { FileHashes, parseHashes } from "./changes";
 import { DeployConfig } from "./config";
 import { DeployError } from "./DeployError";
+import { uploadFilter } from "./dist";
 import { hostKeyFingerprint } from "./hostKey";
 
 // One connection to the server, used for running commands and for uploading.
@@ -175,9 +176,12 @@ export async function upload(
   session: RemoteSession,
   localDir: string,
   config: DeployConfig,
+  files: Set<string>,
 ): Promise<void> {
   try {
-    await session.sftp.uploadDir(localDir, config.remotePath);
+    await session.sftp.uploadDir(localDir, config.remotePath, {
+      filter: uploadFilter(localDir, files),
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new DeployError(`Upload failed: ${message}`);

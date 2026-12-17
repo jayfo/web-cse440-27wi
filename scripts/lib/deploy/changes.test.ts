@@ -84,7 +84,7 @@ describe("formatChangeReport", () => {
         unchanged: 5,
       }),
     ).toEqual([
-      "Upload would add 1 file, overwrite 1 with new contents, and rewrite 5 that are identical.",
+      "Upload would add 1 file, overwrite 1 with new contents, and skip 5 that are identical.",
       "",
       "New files (1):",
       "  new.html",
